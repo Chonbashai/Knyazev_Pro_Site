@@ -1,0 +1,20 @@
+{
+  "name": "knyazev-pro-landing",
+  "version": "1.0.0",
+  "description": "Landing page for Князев ПРО video production",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'Build scripts can be added here if needed'"
+  },
+  "dependencies": {
+    "typograf": "^7.0.13"
+  },
+  "devDependencies": {},
+  "keywords": [
+    "landing",
+    "video-production"
+  ],
+  "author": "",
+  "license": "ISC"
+}
+

@@ -1,4 +1,140 @@
 (function(){
+  // Утилита для типографической обработки русского текста
+  let typografInstance = null;
+  let TypografClass = null;
+  
+  // Инициализация Typograf (используем npm-пакет или CDN как fallback)
+  async function initTypograf() {
+    // Пытаемся использовать npm-пакет через ES modules (если доступен)
+    if (!TypografClass && typeof window !== 'undefined' && window.Typograf) {
+      TypografClass = window.Typograf;
+    }
+    
+    // Если Typograf доступен глобально или через модуль
+    if (TypografClass || typeof Typograf !== 'undefined') {
+      const TypografToUse = TypografClass || Typograf;
+      typografInstance = new TypografToUse({ locale: ['ru', 'en-US'] });
+      // Включаем правила для неразрывных пробелов и висячей пунктуации
+      typografInstance.enableRule('ru/nbsp/*');
+      typografInstance.enableRule('ru/optalign/*');
+      return true;
+    }
+    return false;
+  }
+  
+  // Функция для обработки текста через Typograf
+  function formatRuTypography(text) {
+    if (!text || typeof text !== 'string') return text;
+    if (!typografInstance) {
+      // Если Typograf еще не загружен, возвращаем исходный текст
+      // (инициализация происходит асинхронно при загрузке страницы)
+      return text;
+    }
+    try {
+      return typografInstance.execute(text);
+    } catch (e) {
+      console.warn('Typograf error:', e);
+      return text;
+    }
+  }
+  
+  // Применение типографики ко всем текстовым элементам на странице
+  function applyTypographyToPage() {
+    // Обрабатываем все заголовки
+    document.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(el => {
+      if (el.textContent && !el.dataset.typographyApplied) {
+        const originalText = el.textContent;
+        const formattedText = formatRuTypography(originalText);
+        if (formattedText !== originalText) {
+          el.textContent = formattedText;
+          el.dataset.typographyApplied = 'true';
+        }
+      }
+    });
+    
+    // Обрабатываем все параграфы
+    document.querySelectorAll('p').forEach(el => {
+      if (el.textContent && !el.dataset.typographyApplied) {
+        const originalText = el.textContent;
+        const formattedText = formatRuTypography(originalText);
+        if (formattedText !== originalText) {
+          el.textContent = formattedText;
+          el.dataset.typographyApplied = 'true';
+        }
+      }
+    });
+    
+    // Обрабатываем списки
+    document.querySelectorAll('li').forEach(el => {
+      if (el.textContent && !el.dataset.typographyApplied) {
+        const originalText = el.textContent;
+        const formattedText = formatRuTypography(originalText);
+        if (formattedText !== originalText) {
+          el.textContent = formattedText;
+          el.dataset.typographyApplied = 'true';
+        }
+      }
+    });
+    
+    // Обрабатываем blockquote
+    document.querySelectorAll('blockquote').forEach(el => {
+      if (el.textContent && !el.dataset.typographyApplied) {
+        const originalText = el.textContent;
+        const formattedText = formatRuTypography(originalText);
+        if (formattedText !== originalText) {
+          el.textContent = formattedText;
+          el.dataset.typographyApplied = 'true';
+        }
+      }
+    });
+  }
+  
+  // Загружаем Typograf (npm-пакет или CDN как fallback)
+  async function loadTypograf() {
+    // Пытаемся использовать npm-пакет через динамический импорт (если доступен в node_modules)
+    try {
+      // Проверяем, доступен ли typograf через модуль (для сборки)
+      if (typeof window !== 'undefined' && window.Typograf) {
+        TypografClass = window.Typograf;
+        await initTypograf();
+        applyTypographyToPage();
+        return;
+      }
+    } catch (e) {
+      console.log('npm-пакет typograf не найден, используем CDN');
+    }
+    
+    // Fallback: загружаем Typograf через CDN
+    if (typeof Typograf === 'undefined' && !TypografClass) {
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/typograf@7.0.13/dist/typograf.min.js';
+      script.onload = function() {
+        initTypograf();
+        applyTypographyToPage();
+      };
+      script.onerror = function() {
+        console.warn('Не удалось загрузить Typograf, типографика не будет применена');
+      };
+      document.head.appendChild(script);
+    } else {
+      await initTypograf();
+      applyTypographyToPage();
+    }
+  }
+  
+  // Запускаем загрузку Typograf
+  loadTypograf();
+  
+  // Применяем типографику также после загрузки DOM
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyTypographyToPage);
+  } else {
+    applyTypographyToPage();
+  }
+  
+  // Экспортируем функцию для использования в других скриптах
+  window.formatRuTypography = formatRuTypography;
+  
   // Force video playback on mobile devices
   const heroVideo = document.querySelector('.hero-video');
   if(heroVideo){
@@ -88,7 +224,8 @@
     
     // Close menu when clicking outside
     document.addEventListener('click', function(e){
-      if(!navMenu.contains(e.target) && !mobileMenuToggle.contains(e.target) && (!mobileMenuBackdrop || !mobileMenuBackdrop.contains(e.target))){
+      // Проверяем, что меню открыто перед закрытием
+      if(navMenu.classList.contains('active') && !navMenu.contains(e.target) && !mobileMenuToggle.contains(e.target) && (!mobileMenuBackdrop || !mobileMenuBackdrop.contains(e.target))){
         mobileMenuToggle.classList.remove('active');
         navMenu.classList.remove('active');
         if(mobileMenuBackdrop){
@@ -171,7 +308,8 @@
     nextDate.setMonth(nextDate.getMonth() + 1);
     const months = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
     if(nextMonthEl){
-      nextMonthEl.textContent = months[nextDate.getMonth()];
+      const monthText = months[nextDate.getMonth()];
+      nextMonthEl.textContent = window.formatRuTypography ? window.formatRuTypography(monthText) : monthText;
     }
     
     const target = new Date();
@@ -179,10 +317,15 @@
     const tick = ()=>{
       const now = new Date();
       const diff = target-now;
-      if(diff<=0){countdownEl.textContent='сегодня';return;}
+      if(diff<=0){
+        const todayText = 'сегодня';
+        countdownEl.textContent = window.formatRuTypography ? window.formatRuTypography(todayText) : todayText;
+        return;
+      }
       const days = Math.floor(diff/86400000);
       const hours = Math.floor((diff%86400000)/3600000);
-      countdownEl.textContent = `${days} д ${hours} ч`;
+      const countdownText = `${days} д ${hours} ч`;
+      countdownEl.textContent = window.formatRuTypography ? window.formatRuTypography(countdownText) : countdownText;
     };
     tick();
     setInterval(tick,60000);
@@ -394,11 +537,46 @@
   // CRM webhook stub
   async function sendToCRM(lead){
     try{
-      // Заглушка: сюда добавим your-webhook-url
-      // await fetch('https://your-crm-webhook', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead)});
-      console.log('CRM lead:', lead);
+      // Инициализация EmailJS (только один раз)
+      if(typeof emailjs === 'undefined'){
+        console.error('EmailJS не загружен');
+        alert('Произошла ошибка при отправке. Пожалуйста, попробуйте позже или свяжитесь с нами напрямую.');
+        return;
+      }
+      
+      // Если еще не инициализирован
+      if(!window.emailjsInitialized){
+        emailjs.init('RuNwcIKkYkbWUoPc6'); // Public Key из EmailJS
+        window.emailjsInitialized = true;
+      }
+      
+      // Определяем какой шаблон использовать в зависимости от типа формы
+      const templateId = lead.formType === 'mini-brief' 
+        ? 'template_r8aiwie'  // ID шаблона "Мини-бриф"
+        : 'template_2vmct1e'; // ID шаблона "Форма обратной связи"
+      
+      // Отправка
+      await emailjs.send(
+        'service_zkgm2lx', // Service ID из EmailJS
+        templateId,
+        {
+          formType: lead.formType || 'unknown',
+          name: lead.name || '',
+          email: lead.email || '',
+          phone: lead.phone || '',
+          company: lead.company || '',
+          goal: lead.goal || '',
+          timeline: lead.timeline || '',
+          budget: lead.budget || '',
+          message: lead.message || '',
+          source: lead.source || ''
+        }
+      );
+      
+      console.log('Форма отправлена успешно через EmailJS');
     }catch(err){
-      console.error('CRM error', err);
+      console.error('Ошибка отправки формы:', err);
+      alert('Произошла ошибка при отправке. Пожалуйста, попробуйте позже или свяжитесь с нами напрямую.');
     }
   }
 
@@ -457,18 +635,357 @@
     });
   });
 
+  // Cancel mini-brief button
+  const cancelBriefBtn = document.getElementById('cancelBriefBtn');
+  if(cancelBriefBtn && briefModal){
+    cancelBriefBtn.addEventListener('click', ()=>{
+      if(typeof briefModal.close === 'function'){
+        briefModal.close();
+      }else{
+        // Fallback для старых браузеров (iOS < 15.4)
+        briefModal.removeAttribute('open');
+        briefModal.style.display = 'none';
+      }
+    });
+  }
+
+  // Валидация email
+  function validateEmail(email) {
+    if (!email || !email.includes('@')) {
+      return false;
+    }
+    const parts = email.split('@');
+    return parts.length === 2 && parts[0].length > 0 && parts[1].length > 0 && parts[1].includes('.');
+  }
+
+  // Валидация обязательных полей
+  function validateForm(form) {
+    const name = form.querySelector('[name="name"]')?.value.trim();
+    const email = form.querySelector('[name="email"]')?.value.trim();
+    const phone = form.querySelector('[name="phone"]')?.value.trim();
+
+    if (!name) {
+      showErrorModal('Пожалуйста, укажите ваше имя');
+      form.querySelector('[name="name"]')?.focus();
+      return false;
+    }
+
+    if (!email) {
+      showErrorModal('Пожалуйста, укажите ваш email');
+      form.querySelector('[name="email"]')?.focus();
+      return false;
+    }
+
+    if (!validateEmail(email)) {
+      showErrorModal('Пожалуйста, укажите корректный email адрес (должен содержать символ @)');
+      form.querySelector('[name="email"]')?.focus();
+      return false;
+    }
+
+    if (!phone) {
+      showErrorModal('Пожалуйста, укажите ваш телефон');
+      form.querySelector('[name="phone"]')?.focus();
+      return false;
+    }
+
+    // Проверка длины телефона
+    // Если телефон начинается с +, то минимум 12 символов, иначе минимум 11
+    const minLength = phone.startsWith('+') ? 12 : 11;
+    if (phone.length < minLength) {
+      if (phone.startsWith('+')) {
+        showErrorModal('Пожалуйста, укажите корректный номер телефона (минимум 12 символов для международного формата, например: +79991234567)');
+      } else {
+        showErrorModal('Пожалуйста, укажите корректный номер телефона (минимум 11 символов, например: 89991234567)');
+      }
+      form.querySelector('[name="phone"]')?.focus();
+      return false;
+    }
+
+    return true;
+  }
+
   // Submit mini-brief
   if(briefForm){
     briefForm.addEventListener('submit', async (e)=>{
       e.preventDefault();
-      const formData = new FormData(briefForm);
-      const lead = Object.fromEntries(formData.entries());
-      lead.source = (new URLSearchParams(location.search)).toString(); // UTM
-      await sendToCRM(lead);
-      trackEvent('Lead','mini_brief_submit','modal');
-      briefModal.close();
-      alert('Спасибо! Мы свяжемся с вами в ближайшее время.');
+      
+      // Проверка валидации
+      if(!validateForm(briefForm)){
+        return;
+      }
+
+      // Блокируем повторную отправку
+      const submitBtn = briefForm.querySelector('button[type="submit"]');
+      if(submitBtn.disabled){
+        return; // Уже отправляется
+      }
+
+      // Блокируем кнопку и меняем текст
+      submitBtn.disabled = true;
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Отправка...';
+      submitBtn.style.opacity = '0.6';
+      submitBtn.style.cursor = 'not-allowed';
+
+      try{
+        const formData = new FormData(briefForm);
+        const lead = Object.fromEntries(formData.entries());
+        lead.source = (new URLSearchParams(location.search)).toString(); // UTM
+        lead.formType = 'mini-brief'; // Помечаем тип формы
+        
+        await sendToCRM(lead);
+        trackEvent('Lead','mini_brief_submit','modal');
+        
+        // Показываем успешное сообщение
+        submitBtn.textContent = '✓ Отправлено!';
+        submitBtn.style.backgroundColor = '#4CAF50';
+        
+        // Закрываем модальное окно мини-брифа
+        if(briefModal){
+          if(typeof briefModal.close === 'function'){
+            briefModal.close();
+          }else{
+            // Fallback для старых браузеров (iOS < 15.4)
+            briefModal.removeAttribute('open');
+            briefModal.style.display = 'none';
+          }
+        }
+        
+        // Показываем модальное окно успеха
+        showSuccessModal();
+        
+        // Восстанавливаем кнопку и очищаем форму через задержку
+        setTimeout(()=>{
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+          submitBtn.style.opacity = '1';
+          submitBtn.style.cursor = 'pointer';
+          submitBtn.style.backgroundColor = '';
+          briefForm.reset();
+        }, 500);
+      }catch(err){
+        // Восстанавливаем кнопку при ошибке
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+        submitBtn.style.opacity = '1';
+        submitBtn.style.cursor = 'pointer';
+        submitBtn.style.backgroundColor = '';
+        console.error('Ошибка отправки мини-брифа:', err);
+      }
     });
+  }
+
+  // Submit consultation form
+  const consultationForm = document.getElementById('consultationForm');
+  if(consultationForm){
+    consultationForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      
+      // Проверка валидации
+      if(!validateForm(consultationForm)){
+        return;
+      }
+
+      // Блокируем повторную отправку
+      const submitBtn = consultationForm.querySelector('button[type="submit"]');
+      if(submitBtn.disabled){
+        return; // Уже отправляется
+      }
+
+      // Блокируем кнопку и меняем текст
+      submitBtn.disabled = true;
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Отправка...';
+      submitBtn.style.opacity = '0.6';
+      submitBtn.style.cursor = 'not-allowed';
+
+      try{
+        const formData = new FormData(consultationForm);
+        const lead = Object.fromEntries(formData.entries());
+        lead.source = (new URLSearchParams(location.search)).toString(); // UTM
+        lead.formType = 'consultation'; // Помечаем тип формы
+        
+        await sendToCRM(lead);
+        trackEvent('Lead','consultation_submit','form');
+        
+        // Показываем успешное сообщение
+        submitBtn.textContent = '✓ Отправлено!';
+        submitBtn.style.backgroundColor = '#4CAF50';
+        
+        // Показываем модальное окно успеха
+        showSuccessModal();
+        
+        // Очищаем форму и восстанавливаем кнопку через задержку
+        setTimeout(()=>{
+          consultationForm.reset();
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+          submitBtn.style.opacity = '1';
+          submitBtn.style.cursor = 'pointer';
+          submitBtn.style.backgroundColor = '';
+        }, 500);
+      }catch(err){
+        // Восстанавливаем кнопку при ошибке
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+        submitBtn.style.opacity = '1';
+        submitBtn.style.cursor = 'pointer';
+        submitBtn.style.backgroundColor = '';
+        console.error('Ошибка отправки формы обратной связи:', err);
+      }
+    });
+  }
+
+  // Success Modal Functions
+  const successModal = document.getElementById('successModal');
+  const successCloseBtn = document.getElementById('successCloseBtn');
+
+  // Error Modal Functions
+  const errorModal = document.getElementById('errorModal');
+  const errorCloseBtn = document.getElementById('errorCloseBtn');
+  const errorMessageEl = document.getElementById('errorMessage');
+
+  function showSuccessModal() {
+    if(!successModal) return;
+    
+    if(typeof successModal.showModal === 'function'){
+      successModal.showModal();
+    }else{
+      // Fallback для старых браузеров (iOS < 15.4)
+      successModal.setAttribute('open','');
+      successModal.style.display = 'block';
+      successModal.style.position = 'fixed';
+      successModal.style.top = '50%';
+      successModal.style.left = '50%';
+      successModal.style.transform = 'translate(-50%, -50%)';
+      successModal.style.zIndex = '10000';
+      // Создаем backdrop вручную для старых браузеров
+      let backdrop = document.getElementById('successModalBackdrop');
+      if(!backdrop){
+        backdrop = document.createElement('div');
+        backdrop.id = 'successModalBackdrop';
+        backdrop.style.position = 'fixed';
+        backdrop.style.top = '0';
+        backdrop.style.left = '0';
+        backdrop.style.right = '0';
+        backdrop.style.bottom = '0';
+        backdrop.style.background = 'rgba(0,0,0,0.75)';
+        backdrop.style.backdropFilter = 'blur(4px)';
+        backdrop.style.zIndex = '9999';
+        backdrop.addEventListener('click', closeSuccessModal);
+        document.body.appendChild(backdrop);
+      }
+    }
+  }
+
+  function closeSuccessModal() {
+    if(!successModal) return;
+    
+    if(typeof successModal.close === 'function'){
+      successModal.close();
+    }else{
+      // Fallback для старых браузеров (iOS < 15.4)
+      successModal.removeAttribute('open');
+      successModal.style.display = 'none';
+      // Удаляем backdrop
+      const backdrop = document.getElementById('successModalBackdrop');
+      if(backdrop){
+        backdrop.remove();
+      }
+    }
+  }
+
+  // Закрытие модального окна успеха
+  if(successCloseBtn){
+    successCloseBtn.addEventListener('click', closeSuccessModal);
+  }
+
+  // Закрытие при клике на backdrop
+  if(successModal){
+    successModal.addEventListener('click', (e)=>{
+      if(e.target === successModal){
+        closeSuccessModal();
+      }
+    });
+  }
+
+  function showErrorModal(message) {
+    if(!errorModal || !errorMessageEl) return;
+    
+    // Устанавливаем сообщение об ошибке с применением типографики
+    const formattedMessage = window.formatRuTypography ? window.formatRuTypography(message) : message;
+    errorMessageEl.textContent = formattedMessage;
+    
+    if(typeof errorModal.showModal === 'function'){
+      errorModal.showModal();
+    }else{
+      // Fallback для старых браузеров (iOS < 15.4)
+      errorModal.setAttribute('open','');
+      errorModal.style.display = 'block';
+      errorModal.style.position = 'fixed';
+      errorModal.style.top = '50%';
+      errorModal.style.left = '50%';
+      errorModal.style.transform = 'translate(-50%, -50%)';
+      errorModal.style.zIndex = '10000';
+      // Создаем backdrop вручную для старых браузеров
+      let backdrop = document.getElementById('errorModalBackdrop');
+      if(!backdrop){
+        backdrop = document.createElement('div');
+        backdrop.id = 'errorModalBackdrop';
+        backdrop.style.position = 'fixed';
+        backdrop.style.top = '0';
+        backdrop.style.left = '0';
+        backdrop.style.right = '0';
+        backdrop.style.bottom = '0';
+        backdrop.style.background = 'rgba(0,0,0,0.75)';
+        backdrop.style.backdropFilter = 'blur(4px)';
+        backdrop.style.zIndex = '9999';
+        backdrop.addEventListener('click', closeErrorModal);
+        document.body.appendChild(backdrop);
+      }
+    }
+  }
+
+  function closeErrorModal() {
+    if(!errorModal) return;
+    
+    if(typeof errorModal.close === 'function'){
+      errorModal.close();
+    }else{
+      // Fallback для старых браузеров (iOS < 15.4)
+      errorModal.removeAttribute('open');
+      errorModal.style.display = 'none';
+      // Удаляем backdrop
+      const backdrop = document.getElementById('errorModalBackdrop');
+      if(backdrop){
+        backdrop.remove();
+      }
+    }
+  }
+
+  // Закрытие модального окна ошибки
+  if(errorCloseBtn){
+    errorCloseBtn.addEventListener('click', closeErrorModal);
+  }
+
+  // Закрытие при клике на backdrop
+  if(errorModal){
+    errorModal.addEventListener('click', (e)=>{
+      if(e.target === errorModal){
+        closeErrorModal();
+      }
+    });
+  }
+
+  // Smooth scroll to consultation section when navigating from another page
+  if(location.hash === '#consultation'){
+    const consultationSection = document.getElementById('consultation');
+    if(consultationSection){
+      // Small delay to ensure page is fully rendered
+      setTimeout(()=>{
+        smoothScrollTo(consultationSection);
+      }, 100);
+    }
   }
 })();
 
