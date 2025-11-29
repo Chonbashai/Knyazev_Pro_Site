@@ -1,0 +1,60 @@
+# robots.txt для knyazevpro.com
+# Видеопродакшн студия Князев ПРО
+
+# Все поисковые боты
+User-agent: *
+Allow: /
+# Блокируем видеофайлы (они на RuTube)
+Disallow: /assets/video/
+# Блокируем служебные файлы
+Disallow: /test.html
+Disallow: /test-header.html
+Disallow: /*.md$
+# Разрешаем доступ к CSS, JS и шрифтам (важно для Google)
+Allow: /assets/styles.css
+Allow: /assets/main.js
+Allow: /assets/fonts/
+
+# Яндекс (дополнительные настройки)
+User-agent: Yandex
+Allow: /
+Crawl-delay: 2
+
+# Google
+User-agent: Googlebot
+Allow: /
+# Разрешаем Google Image доступ к изображениям
+User-agent: Googlebot-Image
+Allow: /assets/img/
+
+# Bing
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 2
+
+# AI боты (для нейропоиска)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Sitemap
+Sitemap: https://knyazevpro.com/sitemap.xml
+Sitemap: https://knyazevpro.com/video-sitemap.xml
+
+# Хост для Яндекса (главное зеркало)
+Host: https://knyazevpro.com
+

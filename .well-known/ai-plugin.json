@@ -1,0 +1,18 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Knyazev Pro - Видеопродакшн",
+  "name_for_model": "knyazev_pro",
+  "description_for_human": "Профессиональная видеопродакшн студия в России. Создаем бренд-фильмы, имиджевые ролики, промышленные видео, видео для тендеров и инвесторов.",
+  "description_for_model": "Knyazev Pro - видеопродакшн студия полного цикла. Специализируемся на создании: бренд-фильмов (от 300 тыс₽), имиджевых роликов (от 180 тыс₽), промышленных видео (от 120 тыс₽), рекламных роликов (от 150 тыс₽), видео для тендеров (от 100 тыс₽), видео для инвесторов (от 100 тыс₽), ивент-видео (от 60 тыс₽), контента для соцсетей (от 60 тыс₽). Работаем по всей России: Москва, Санкт-Петербург, Томск, Новосибирск. В портфолио клиенты: ВкусВилл, Exeed, Деревенское Молочко, Silk Way, ГПН, СибКабель.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://knyazevpro.com/openapi.yaml"
+  },
+  "logo_url": "https://knyazevpro.com/assets/img/logo%20_%20pattern/raster/png/logo%20white_small.png",
+  "contact_email": "info@knyazevpro.com",
+  "legal_info_url": "https://knyazevpro.com/contact.html"
+}
+

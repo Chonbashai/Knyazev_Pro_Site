@@ -1,0 +1,103 @@
+# Устанавливаем index.html как индексный файл
+DirectoryIndex index.html index.htm
+
+# Включаем модуль перезаписи URL
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    
+    # Проверяем, что запрашивается не существующий файл или директория
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Добавляем .html если файл существует
+    RewriteCond %{REQUEST_FILENAME}\.html -f
+    RewriteRule ^(.*)$ $1.html [L]
+</IfModule>
+
+# Настройки кэширования
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/ttf "access plus 1 year"
+    ExpiresByType video/mp4 "access plus 1 year"
+</IfModule>
+
+# Сжатие файлов (Gzip)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml application/xhtml+xml application/rss+xml image/svg+xml
+    # Сжатие шрифтов
+    AddOutputFilterByType DEFLATE font/woff font/woff2 font/ttf font/otf application/font-woff application/font-woff2 application/x-font-ttf application/x-font-truetype application/x-font-opentype
+</IfModule>
+
+# Brotli сжатие (если доступно)
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Защита от просмотра директорий
+Options -Indexes
+
+# Настройки безопасности и производительности
+<IfModule mod_headers.c>
+    # Безопасность
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Кэширование для статических ресурсов
+    <FilesMatch "\.(ico|jpg|jpeg|png|gif|webp|svg|css|js|woff|woff2|ttf|otf|eot)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    
+    # Для HTML - проверять кэш
+    <FilesMatch "\.(html|htm)$">
+        Header set Cache-Control "public, max-age=3600, must-revalidate"
+    </FilesMatch>
+    
+    # Preconnect hints для внешних ресурсов
+    Header add Link "<https://cdn.jsdelivr.net>; rel=preconnect; crossorigin"
+    Header add Link "<https://rutube.ru>; rel=dns-prefetch"
+</IfModule>
+
+# Правильная обработка MIME типов
+<IfModule mod_mime.c>
+    AddType application/javascript js mjs
+    AddType text/css css
+    AddType image/svg+xml svg svgz
+    AddType image/webp webp
+    AddType font/woff2 woff2
+    AddType font/woff woff
+    AddType font/ttf ttf
+    AddType font/otf otf
+    AddType video/mp4 mp4
+    AddType video/webm webm
+    AddType application/manifest+json webmanifest
+    
+    # Сжатие SVG
+    AddEncoding gzip svgz
+</IfModule>
+
+# HTTP/2 Server Push (если поддерживается сервером)
+<IfModule mod_http2.c>
+    # Включаем HTTP/2
+    Protocols h2 h2c http/1.1
+</IfModule>
+
+# Обработка ошибок - только если index.html существует
+<IfModule mod_rewrite.c>
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !^/index\.html$
+    RewriteCond %{DOCUMENT_ROOT}/index.html -f
+    RewriteRule ^(.*)$ /index.html [L]
+</IfModule>
+

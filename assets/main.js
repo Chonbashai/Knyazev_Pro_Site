@@ -160,91 +160,125 @@
     }
   }
 
-  // Mobile menu toggle
-  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-  const navMenu = document.getElementById('navMenu');
-  const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+  // ============================================
+  // НОВАЯ НАВИГАЦИЯ (БЕЗ КОНФЛИКТОВ)
+  // ============================================
   
-  // Scroll blocking functions
-  let scrollPosition = 0;
-  
-  function lockScroll() {
-    scrollPosition = window.pageYOffset;
-    document.body.style.overflow = 'hidden';
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${scrollPosition}px`;
-    document.body.style.width = '100%';
-  }
-  
-  function unlockScroll() {
-    document.body.style.removeProperty('overflow');
-    document.body.style.removeProperty('position');
-    document.body.style.removeProperty('top');
-    document.body.style.removeProperty('width');
-    window.scrollTo(0, scrollPosition);
-  }
-  
-  if(mobileMenuToggle && navMenu){
-    mobileMenuToggle.addEventListener('click', function(){
-      const isActive = this.classList.toggle('active');
-      navMenu.classList.toggle('active');
-      if(mobileMenuBackdrop){
-        mobileMenuBackdrop.classList.toggle('active');
-      }
-      
-      // Lock/unlock scroll
-      if(isActive){
-        lockScroll();
-      } else {
-        unlockScroll();
-      }
-    });
+  (function() {
+    'use strict';
     
-    // Close menu when clicking on a link
-    navMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', function(){
-        mobileMenuToggle.classList.remove('active');
-        navMenu.classList.remove('active');
-        if(mobileMenuBackdrop){
-          mobileMenuBackdrop.classList.remove('active');
-        }
-        unlockScroll();
-      });
-    });
+    // Элементы новой шапки
+    const burger = document.getElementById('menuBurger');
+    const menu = document.getElementById('siteMenu');
+    const backdrop = document.getElementById('menuBackdrop');
     
-    // Close menu when clicking backdrop
-    if(mobileMenuBackdrop){
-      mobileMenuBackdrop.addEventListener('click', function(){
-        mobileMenuToggle.classList.remove('active');
-        navMenu.classList.remove('active');
-        this.classList.remove('active');
-        unlockScroll();
-      });
+    // Если новая шапка не найдена - выходим
+    if (!burger || !menu) {
+      console.log('Новая шапка не найдена - пропускаем инициализацию');
+      return;
     }
     
-    // Close menu when clicking outside
-    document.addEventListener('click', function(e){
-      // Проверяем, что меню открыто перед закрытием
-      if(navMenu.classList.contains('active') && !navMenu.contains(e.target) && !mobileMenuToggle.contains(e.target) && (!mobileMenuBackdrop || !mobileMenuBackdrop.contains(e.target))){
-        mobileMenuToggle.classList.remove('active');
-        navMenu.classList.remove('active');
-        if(mobileMenuBackdrop){
-          mobileMenuBackdrop.classList.remove('active');
-        }
-        unlockScroll();
+    // Состояние
+    let isMenuOpen = false;
+    let scrollPosition = 0;
+    
+    // Блокировка скролла
+    function lockScroll() {
+      scrollPosition = window.pageYOffset || document.documentElement.scrollTop || 0;
+      document.body.classList.add('menu-open');
+      document.documentElement.classList.add('menu-open');
+      document.body.style.top = `-${scrollPosition}px`;
+      isMenuOpen = true;
+      console.log('Меню открыто, скролл заблокирован');
+    }
+    
+    // Разблокировка скролла
+    function unlockScroll() {
+      document.body.classList.remove('menu-open');
+      document.documentElement.classList.remove('menu-open');
+      document.body.style.top = '';
+      window.scrollTo(0, scrollPosition);
+      isMenuOpen = false;
+      console.log('Меню закрыто, скролл разблокирован');
+    }
+    
+    // Открыть меню
+    function openMenu() {
+      if (isMenuOpen) return;
+      
+      burger.classList.add('active');
+      menu.classList.add('active');
+      if (backdrop) backdrop.classList.add('active');
+      
+      lockScroll();
+    }
+    
+    // Закрыть меню
+    function closeMenu() {
+      if (!isMenuOpen) return;
+      
+      burger.classList.remove('active');
+      menu.classList.remove('active');
+      if (backdrop) backdrop.classList.remove('active');
+      
+      unlockScroll();
+    }
+    
+    // Toggle меню
+    function toggleMenu() {
+      if (isMenuOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    }
+    
+    // СОБЫТИЯ
+    
+    // Клик по бургеру
+    burger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      toggleMenu();
+    });
+    
+    // Клик по backdrop
+    if (backdrop) {
+      backdrop.addEventListener('click', closeMenu);
+    }
+    
+    // Клик по ссылке в меню
+    const menuLinks = menu.querySelectorAll('a');
+    menuLinks.forEach(link => {
+      link.addEventListener('click', function() {
+        closeMenu();
+      });
+    });
+    
+    // Закрытие по Escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && isMenuOpen) {
+        closeMenu();
       }
     });
     
-    // Close menu on orientation change
-    window.addEventListener('orientationchange', function(){
-      mobileMenuToggle.classList.remove('active');
-      navMenu.classList.remove('active');
-      if(mobileMenuBackdrop){
-        mobileMenuBackdrop.classList.remove('active');
-      }
-      unlockScroll();
+    // Закрытие при изменении размера окна на desktop
+    let resizeTimer;
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function() {
+        if (window.innerWidth > 768 && isMenuOpen) {
+          closeMenu();
+        }
+      }, 250);
     });
-  }
+    
+    // Закрытие при смене ориентации
+    window.addEventListener('orientationchange', function() {
+      setTimeout(closeMenu, 300);
+    });
+    
+    console.log('Новая навигация инициализирована');
+  })();
 
   // Mini-brief questions (по ТЗ)
   const miniBriefQuestions = [
@@ -258,6 +292,8 @@
   // DOM refs
   const briefModal = document.getElementById('miniBriefModal');
   const briefForm = document.getElementById('miniBriefForm');
+  const consultationModal = document.getElementById('consultationModal');
+  const consultationModalForm = document.getElementById('consultationModalForm');
 
   // Bind CTA
   document.querySelectorAll('[data-action="mini-brief"]').forEach(btn=>{
@@ -272,6 +308,23 @@
         }
       }
       trackEvent('CTA','open_mini_brief','button_click');
+    });
+  });
+
+  // Bind consultation modal CTA
+  document.querySelectorAll('[data-action="open-consultation"]').forEach(btn=>{
+    btn.addEventListener('click',(e)=>{
+      e.preventDefault();
+      if(consultationModal){
+        if(typeof consultationModal.showModal === 'function'){
+          consultationModal.showModal();
+        }else{
+          // Fallback для старых браузеров (iOS < 15.4)
+          consultationModal.setAttribute('open','');
+          consultationModal.style.display = 'block';
+        }
+      }
+      trackEvent('CTA','open_consultation_modal','button_click');
     });
   });
 
@@ -539,9 +592,24 @@
     try{
       // Инициализация EmailJS (только один раз)
       if(typeof emailjs === 'undefined'){
-        console.error('EmailJS не загружен');
-        alert('Произошла ошибка при отправке. Пожалуйста, попробуйте позже или свяжитесь с нами напрямую.');
-        return;
+        // Пытаемся загрузить EmailJS динамически если еще не загружен
+        await new Promise((resolve, reject) => {
+          if (typeof emailjs !== 'undefined') {
+            resolve();
+            return;
+          }
+          
+          const script = document.createElement('script');
+          script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+          script.async = true;
+          script.crossOrigin = 'anonymous';
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error('Не удалось загрузить EmailJS'));
+          document.head.appendChild(script);
+          
+          // Таймаут на случай проблем с загрузкой
+          setTimeout(() => reject(new Error('Таймаут загрузки EmailJS')), 10000);
+        });
       }
       
       // Если еще не инициализирован
@@ -580,14 +648,81 @@
     }
   }
 
-  // Analytics stub (GA4/Я.Метрика добавим позже)
+  // Analytics (GA4/Я.Метрика)
   function trackEvent(category, action, label){
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({event:'custom_event', category, action, label});
-    // Яндекс.Метрика пример:
-    // if(window.ym){ ym(YOUR_ID, 'reachGoal', action, {category,label}); }
+    
+    // Google Analytics 4
+    if(typeof gtag !== 'undefined'){
+      gtag('event', action, {
+        'event_category': category,
+        'event_label': label
+      });
+    }
+    
+    // Яндекс.Метрика
+    if(window.ym){ 
+      ym(105450858, 'reachGoal', action, {category,label}); 
+    }
   }
   window.trackEvent = trackEvent;
+
+  // ============================================
+  // Яндекс.Метрика - отслеживание событий
+  // ============================================
+  
+  // Отслеживание кликов по телефону
+  document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+    link.addEventListener('click', function() {
+      // Яндекс.Метрика
+      if(window.ym){
+        ym(105450858, 'reachGoal', 'click_phone');
+      }
+      // Google Analytics 4
+      if(typeof gtag !== 'undefined'){
+        gtag('event', 'click_phone', {
+          'event_category': 'engagement',
+          'event_label': 'phone'
+        });
+      }
+    });
+  });
+
+  // Отслеживание кликов по email
+  document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+    link.addEventListener('click', function() {
+      // Яндекс.Метрика
+      if(window.ym){
+        ym(105450858, 'reachGoal', 'click_email');
+      }
+      // Google Analytics 4
+      if(typeof gtag !== 'undefined'){
+        gtag('event', 'click_email', {
+          'event_category': 'engagement',
+          'event_label': 'email'
+        });
+      }
+    });
+  });
+
+  // Отслеживание кликов по соцсетям
+  document.querySelectorAll('.footer-social-link, .social-network-link').forEach(link => {
+    link.addEventListener('click', function() {
+      // Яндекс.Метрика
+      if(window.ym){
+        ym(105450858, 'reachGoal', 'social_click');
+      }
+      // Google Analytics 4
+      if(typeof gtag !== 'undefined'){
+        gtag('event', 'social_click', {
+          'event_category': 'engagement',
+          'event_label': 'social_media',
+          'link_url': this.href
+        });
+      }
+    });
+  });
 
   // Product includes accordion
   document.querySelectorAll('.product-includes-toggle').forEach(button => {
@@ -645,6 +780,20 @@
         // Fallback для старых браузеров (iOS < 15.4)
         briefModal.removeAttribute('open');
         briefModal.style.display = 'none';
+      }
+    });
+  }
+
+  // Cancel consultation modal button
+  const cancelConsultationBtn = document.getElementById('cancelConsultationBtn');
+  if(cancelConsultationBtn && consultationModal){
+    cancelConsultationBtn.addEventListener('click', ()=>{
+      if(typeof consultationModal.close === 'function'){
+        consultationModal.close();
+      }else{
+        // Fallback для старых браузеров (iOS < 15.4)
+        consultationModal.removeAttribute('open');
+        consultationModal.style.display = 'none';
       }
     });
   }
@@ -735,6 +884,17 @@
         
         await sendToCRM(lead);
         trackEvent('Lead','mini_brief_submit','modal');
+        // Яндекс.Метрика: цель отправки мини-брифа
+        if(window.ym){
+          ym(105450858, 'reachGoal', 'form_brief_submit');
+        }
+        // Google Analytics 4: событие отправки мини-брифа
+        if(typeof gtag !== 'undefined'){
+          gtag('event', 'form_submit', {
+            'event_category': 'engagement',
+            'event_label': 'mini_brief_form'
+          });
+        }
         
         // Показываем успешное сообщение
         submitBtn.textContent = '✓ Отправлено!';
@@ -775,7 +935,7 @@
     });
   }
 
-  // Submit consultation form
+  // Submit consultation form (main page form)
   const consultationForm = document.getElementById('consultationForm');
   if(consultationForm){
     consultationForm.addEventListener('submit', async (e)=>{
@@ -807,6 +967,17 @@
         
         await sendToCRM(lead);
         trackEvent('Lead','consultation_submit','form');
+        // Яндекс.Метрика: цель отправки формы консультации
+        if(window.ym){
+          ym(105450858, 'reachGoal', 'form_consultation_submit');
+        }
+        // Google Analytics 4: событие отправки формы консультации
+        if(typeof gtag !== 'undefined'){
+          gtag('event', 'form_submit', {
+            'event_category': 'engagement',
+            'event_label': 'consultation_form'
+          });
+        }
         
         // Показываем успешное сообщение
         submitBtn.textContent = '✓ Отправлено!';
@@ -832,6 +1003,88 @@
         submitBtn.style.cursor = 'pointer';
         submitBtn.style.backgroundColor = '';
         console.error('Ошибка отправки формы обратной связи:', err);
+      }
+    });
+  }
+
+  // Submit consultation modal form
+  if(consultationModalForm){
+    consultationModalForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      
+      // Проверка валидации
+      if(!validateForm(consultationModalForm)){
+        return;
+      }
+
+      // Блокируем повторную отправку
+      const submitBtn = consultationModalForm.querySelector('button[type="submit"]');
+      if(submitBtn.disabled){
+        return; // Уже отправляется
+      }
+
+      // Блокируем кнопку и меняем текст
+      submitBtn.disabled = true;
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Отправка...';
+      submitBtn.style.opacity = '0.6';
+      submitBtn.style.cursor = 'not-allowed';
+
+      try{
+        const formData = new FormData(consultationModalForm);
+        const lead = Object.fromEntries(formData.entries());
+        lead.source = (new URLSearchParams(location.search)).toString(); // UTM
+        lead.formType = 'consultation'; // Помечаем тип формы
+        
+        await sendToCRM(lead);
+        trackEvent('Lead','consultation_submit','modal');
+        // Яндекс.Метрика: цель отправки формы консультации
+        if(window.ym){
+          ym(105450858, 'reachGoal', 'form_consultation_submit');
+        }
+        // Google Analytics 4: событие отправки формы консультации (модальное окно)
+        if(typeof gtag !== 'undefined'){
+          gtag('event', 'form_submit', {
+            'event_category': 'engagement',
+            'event_label': 'consultation_modal'
+          });
+        }
+        
+        // Показываем успешное сообщение
+        submitBtn.textContent = '✓ Отправлено!';
+        submitBtn.style.backgroundColor = '#4CAF50';
+        
+        // Закрываем модальное окно консультации
+        if(consultationModal){
+          if(typeof consultationModal.close === 'function'){
+            consultationModal.close();
+          }else{
+            // Fallback для старых браузеров (iOS < 15.4)
+            consultationModal.removeAttribute('open');
+            consultationModal.style.display = 'none';
+          }
+        }
+        
+        // Показываем модальное окно успеха
+        showSuccessModal();
+        
+        // Восстанавливаем кнопку и очищаем форму через задержку
+        setTimeout(()=>{
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+          submitBtn.style.opacity = '1';
+          submitBtn.style.cursor = 'pointer';
+          submitBtn.style.backgroundColor = '';
+          consultationModalForm.reset();
+        }, 500);
+      }catch(err){
+        // Восстанавливаем кнопку при ошибке
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+        submitBtn.style.opacity = '1';
+        submitBtn.style.cursor = 'pointer';
+        submitBtn.style.backgroundColor = '';
+        console.error('Ошибка отправки формы консультации:', err);
       }
     });
   }
@@ -986,6 +1239,104 @@
         smoothScrollTo(consultationSection);
       }, 100);
     }
+  }
+
+  // ============================================
+  // Google Analytics 4 - отслеживание просмотров страниц
+  // ============================================
+  
+  // Отслеживание просмотра портфолио
+  if (window.location.pathname.includes('portfolio.html')) {
+    if(typeof gtag !== 'undefined'){
+      gtag('event', 'view_portfolio', {
+        'event_category': 'engagement',
+        'event_label': 'portfolio'
+      });
+    }
+  }
+
+  // Отслеживание просмотра услуг
+  if (window.location.pathname.includes('/services/')) {
+    if(typeof gtag !== 'undefined'){
+      gtag('event', 'view_service', {
+        'event_category': 'engagement',
+        'event_label': 'services',
+        'page_path': window.location.pathname
+      });
+    }
+  }
+
+  // ============================================
+  // Cookie Consent Banner
+  // ============================================
+  
+  function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return null;
+  }
+  
+  function setCookie(name, value, days) {
+    const date = new Date();
+    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+    const expires = `expires=${date.toUTCString()}`;
+    document.cookie = `${name}=${value};${expires};path=/;SameSite=Lax`;
+  }
+  
+  function createCookieBanner() {
+    // Проверяем, есть ли уже согласие
+    const consent = getCookie('cookieConsent');
+    if (consent) {
+      return; // Баннер уже был показан и выбор сделан
+    }
+    
+    // Создаем баннер
+    const banner = document.createElement('div');
+    banner.id = 'cookieBanner';
+    banner.className = 'cookie-banner';
+    banner.innerHTML = `
+      <div class="cookie-banner-content">
+        <p class="cookie-banner-text">
+          Мы используем cookies для улучшения работы сайта. Подробнее — в <a href="/cookies.html">Политике cookies</a>.
+        </p>
+        <div class="cookie-banner-buttons">
+          <button class="cookie-btn cookie-btn-accept" data-action="accept">Принять</button>
+          <button class="cookie-btn cookie-btn-necessary" data-action="necessary">Только необходимые</button>
+          <button class="cookie-btn cookie-btn-reject" data-action="reject">Отклонить</button>
+        </div>
+      </div>
+    `;
+    
+    document.body.appendChild(banner);
+    
+    // Обработчики кнопок
+    banner.querySelectorAll('.cookie-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const action = this.getAttribute('data-action');
+        setCookie('cookieConsent', action, 180); // Сохраняем на 180 дней
+        
+        // Скрываем баннер
+        banner.style.opacity = '0';
+        banner.style.transform = 'translateY(100%)';
+        setTimeout(() => {
+          banner.remove();
+        }, 300);
+        
+        // Если пользователь отклонил или выбрал только необходимые, можно отключить аналитику
+        if (action === 'reject' || action === 'necessary') {
+          // Здесь можно добавить логику отключения аналитики
+          console.log('Cookies ограничены:', action);
+        }
+      });
+    });
+  }
+  
+  // Инициализация баннера при загрузке страницы
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', createCookieBanner);
+  } else {
+    createCookieBanner();
   }
 })();
 

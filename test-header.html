@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест новой шапки</title>
+    
+    <!-- Основные стили (с новой шапкой) -->
+    <link rel="stylesheet" href="assets/styles.css?v=3.9">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0A0A0A;
+            color: #E0E0E0;
+            padding-top: 72px;
+        }
+        
+        .test-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .status {
+            background: #181818;
+            border: 1px solid #4F4F4F;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .status.success {
+            border-color: #4CAF50;
+        }
+        
+        .status.error {
+            border-color: #f44336;
+        }
+        
+        code {
+            background: #000;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .test-item {
+            padding: 10px;
+            margin: 10px 0;
+            background: #222;
+            border-radius: 4px;
+        }
+        
+        .test-item.pass::before {
+            content: '✅ ';
+        }
+        
+        .test-item.fail::before {
+            content: '❌ ';
+        }
+    </style>
+</head>
+<body class="theme-dark">
+    
+    <!-- НОВАЯ ЧИСТАЯ ШАПКА -->
+    <header class="site-header">
+      <nav class="site-nav">
+        <a href="index.html" class="site-logo">
+          <img src="assets/img/logo _ pattern/raster/png/full version white_small.webp"
+               alt="Князев ПРО"
+               width="200" 
+               height="50">
+        </a>
+        
+        <button class="menu-burger" 
+                id="menuBurger" 
+                aria-label="Меню"
+                aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        
+        <ul class="site-menu" id="siteMenu">
+          <li><a href="index.html">Главное</a></li>
+          <li><a href="portfolio.html">Портфолио</a></li>
+          <li><a href="price.html">Цены</a></li>
+          <li><a href="cases.html">Кейсы</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="blog/index.html">Блог</a></li>
+          <li><a href="founder.html">Алексей Князев</a></li>
+          <li><a href="contact.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </header>
+    
+    <!-- Backdrop для мобильного меню -->
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+    
+    <div class="test-content">
+        <h1>🧪 Тест новой шапки</h1>
+        
+        <div class="status">
+            <h2>Инструкция по проверке:</h2>
+            <ol>
+                <li>Откройте консоль (F12)</li>
+                <li>Переключитесь в мобильный режим (Ctrl+Shift+M)</li>
+                <li>Нажмите на бургер-меню (три полоски)</li>
+                <li>Проверьте консоль - должно появиться "Menu opened"</li>
+            </ol>
+        </div>
+        
+        <div class="status">
+            <h3>Ожидаемое поведение:</h3>
+            <div class="test-item pass">Логотип виден в левом верхнем углу</div>
+            <div class="test-item pass">На мобильной - виден бургер справа</div>
+            <div class="test-item pass">При клике на бургер - меню выезжает справа</div>
+            <div class="test-item pass">Меню занимает весь экран по высоте</div>
+            <div class="test-item pass">Видны все пункты меню (белый текст)</div>
+            <div class="test-item pass">Фон затемняется</div>
+            <div class="test-item pass">Бургер превращается в крестик</div>
+        </div>
+        
+        <div class="status">
+            <h3>Проверка стилей:</h3>
+            <p>Откройте DevTools и выполните в консоли:</p>
+            <pre style="background: #000; padding: 10px; border-radius: 4px; overflow-x: auto;">
+const menu = document.getElementById('siteMenu');
+console.log('Menu element:', menu);
+console.log('Menu classes:', menu.className);
+const styles = window.getComputedStyle(menu);
+console.log('Display:', styles.display);
+console.log('Right:', styles.right);
+console.log('Z-index:', styles.zIndex);
+console.log('Background:', styles.background);
+console.log('Color:', styles.color);
+            </pre>
+        </div>
+        
+        <div class="status">
+            <h3>Debug информация:</h3>
+            <p>При открытии меню в консоли появится подробная информация о стилях.</p>
+            <p>Если меню не видно - пришлите скриншот вывода консоли.</p>
+        </div>
+        
+        <div class="status">
+            <h3>Быстрые тесты:</h3>
+            <button onclick="testBurger()" style="padding: 10px 20px; margin: 5px; background: #B09B7E; border: none; border-radius: 5px; cursor: pointer;">Тест: Открыть меню</button>
+            <button onclick="testBackdrop()" style="padding: 10px 20px; margin: 5px; background: #B09B7E; border: none; border-radius: 5px; cursor: pointer;">Тест: Показать backdrop</button>
+            <button onclick="testStyles()" style="padding: 10px 20px; margin: 5px; background: #B09B7E; border: none; border-radius: 5px; cursor: pointer;">Тест: Проверить стили</button>
+        </div>
+    </div>
+    
+    <script src="assets/main.js?v=3.3" defer></script>
+    
+    <script>
+        function testBurger() {
+            const burger = document.getElementById('menuBurger');
+            console.log('Burger element:', burger);
+            console.log('Burger classList:', burger.classList);
+            burger.click();
+        }
+        
+        function testBackdrop() {
+            const backdrop = document.getElementById('menuBackdrop');
+            console.log('Backdrop element:', backdrop);
+            const styles = window.getComputedStyle(backdrop);
+            console.log('Backdrop display:', styles.display);
+            console.log('Backdrop opacity:', styles.opacity);
+            console.log('Backdrop z-index:', styles.zIndex);
+        }
+        
+        function testStyles() {
+            const menu = document.getElementById('siteMenu');
+            const burger = document.getElementById('menuBurger');
+            const backdrop = document.getElementById('menuBackdrop');
+            
+            console.log('=== ПОЛНАЯ ПРОВЕРКА ===');
+            console.log('Menu:', menu);
+            console.log('Burger:', burger);
+            console.log('Backdrop:', backdrop);
+            
+            if (menu) {
+                const menuStyles = window.getComputedStyle(menu);
+                console.log('Menu styles:', {
+                    display: menuStyles.display,
+                    position: menuStyles.position,
+                    right: menuStyles.right,
+                    zIndex: menuStyles.zIndex,
+                    background: menuStyles.background,
+                    color: menuStyles.color,
+                    visibility: menuStyles.visibility,
+                    opacity: menuStyles.opacity
+                });
+            }
+            
+            console.log('======================');
+        }
+        
+        // Автоматический тест при загрузке
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                console.log('🧪 АВТОМАТИЧЕСКИЙ ТЕСТ ЗАПУЩЕН');
+                testStyles();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
+

@@ -130,7 +130,7 @@
   </div>
   
   <div class="footer">
-    <p>Это письмо было отправлено автоматически с сайта knyazev.pro</p>
+    <p>Это письмо было отправлено автоматически с сайта knyazevpro.com</p>
     <p style="margin-top: 10px;">
       <a href="mailto:{{email}}" style="color: #0A0A0A; text-decoration: none; font-weight: bold;">✉ Ответить клиенту</a>
     </p>
@@ -170,7 +170,7 @@
 
 Ответить клиенту: {{email}}
 
-Это письмо было отправлено автоматически с сайта knyazev.pro
+Это письмо было отправлено автоматически с сайта knyazevpro.com
 ```
 
 ---
@@ -346,7 +346,7 @@
   </div>
   
   <div class="footer">
-    <p>Это письмо было отправлено автоматически с сайта knyazev.pro</p>
+    <p>Это письмо было отправлено автоматически с сайта knyazevpro.com</p>
     <p style="margin-top: 15px;">
       <a href="mailto:{{email}}" class="cta-button">✉ Ответить клиенту</a>
     </p>
@@ -396,7 +396,7 @@
 
 Ответить клиенту: {{email}}
 
-Это письмо было отправлено автоматически с сайта knyazev.pro
+Это письмо было отправлено автоматически с сайта knyazevpro.com
 ```
 
 ---

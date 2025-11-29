@@ -1,0 +1,26 @@
+{
+  "name": "Князев ПРО — видеопродакшн для бизнеса",
+  "short_name": "Князев ПРО",
+  "description": "Видеопродакшн Knyazev Pro: бренд-фильмы, имиджевые ролики, видео для тендеров и инвесторов. Работаем по всей России.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
+

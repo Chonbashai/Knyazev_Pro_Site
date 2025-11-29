@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  
+  <!-- ДЕРЕВЕНСКОЕ МОЛОЧКО -->
+  <url>
+    <loc>https://knyazevpro.com/portfolio.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://knyazevpro.com/assets/img/clients/derevenskoe moloko.png</video:thumbnail_loc>
+      <video:title>Деревенское Молочко - Бренд-фильм о производстве</video:title>
+      <video:description>История производства молочных продуктов от фермы до магазина</video:description>
+      <video:content_loc>https://rutube.ru/video/e70f39116df886968e3be00183c3e44b/</video:content_loc>
+      <video:player_loc>https://rutube.ru/play/embed/e70f39116df886968e3be00183c3e44b/</video:player_loc>
+      <video:duration>160</video:duration>
+      <video:publication_date>2024-01-15</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>бренд-фильм</video:tag>
+      <video:tag>пищевая промышленность</video:tag>
+      <video:category>Бренд-фильмы</video:category>
+    </video:video>
+  </url>
+
+  <!-- EWA PRODUCT -->
+  <url>
+    <loc>https://knyazevpro.com/portfolio.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://knyazevpro.com/assets/img/clients/GPN.png</video:thumbnail_loc>
+      <video:title>EWA Product - Производство БАДов</video:title>
+      <video:description>Индустриальный бренд-фильм о высокотехнологичном производстве биодобавок</video:description>
+      <video:content_loc>https://rutube.ru/video/e8a1d38afabc62bde9857357c1a97315/</video:content_loc>
+      <video:player_loc>https://rutube.ru/play/embed/e8a1d38afabc62bde9857357c1a97315/</video:player_loc>
+      <video:duration>180</video:duration>
+      <video:publication_date>2024-02-10</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>индустриальное видео</video:tag>
+      <video:tag>производство</video:tag>
+      <video:category>Индустриальные кейсы</video:category>
+    </video:video>
+  </url>
+
+  <!-- ВКУСВИЛЛ -->
+  <url>
+    <loc>https://knyazevpro.com/portfolio.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://knyazevpro.com/assets/img/clients/vkusvill.png</video:thumbnail_loc>
+      <video:title>ВкусВилл - Рекламный ролик</video:title>
+      <video:description>Рекламное видео для федеральной сети продуктов</video:description>
+      <video:content_loc>https://rutube.ru/video/d22b38eef78a151f8626be672dc572c5/</video:content_loc>
+      <video:player_loc>https://rutube.ru/play/embed/d22b38eef78a151f8626be672dc572c5/</video:player_loc>
+      <video:duration>45</video:duration>
+      <video:publication_date>2024-03-05</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>реклама</video:tag>
+      <video:tag>бренд</video:tag>
+      <video:category>Рекламные ролики</video:category>
+    </video:video>
+  </url>
+
+  <!-- EXEED / АВТОEVO -->
+  <url>
+    <loc>https://knyazevpro.com/portfolio.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://knyazevpro.com/assets/img/clients/exeed.png</video:thumbnail_loc>
+      <video:title>EXEED / АВТОEVO - Ивент-видео презентации автомобиля</video:title>
+      <video:description>Профессиональная съёмка презентации нового автомобиля</video:description>
+      <video:content_loc>https://rutube.ru/video/1532f8781bb990992105095b41b2c137/</video:content_loc>
+      <video:player_loc>https://rutube.ru/play/embed/1532f8781bb990992105095b41b2c137/</video:player_loc>
+      <video:duration>120</video:duration>
+      <video:publication_date>2024-04-20</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>ивент-видео</video:tag>
+      <video:tag>автомобили</video:tag>
+      <video:category>Ивент-видео</video:category>
+    </video:video>
+  </url>
+
+  <!-- TRAVELUTION -->
+  <url>
+    <loc>https://knyazevpro.com/portfolio.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://knyazevpro.com/assets/img/clients/travelution.png</video:thumbnail_loc>
+      <video:title>Travelution - Имиджевое видео</video:title>
+      <video:description>Имиджевый ролик туристической компании</video:description>
+      <video:content_loc>https://rutube.ru/video/20a5a6f6e6cd53ab7c1c0c3de7a6eab9/</video:content_loc>
+      <video:player_loc>https://rutube.ru/play/embed/20a5a6f6e6cd53ab7c1c0c3de7a6eab9/</video:player_loc>
+      <video:duration>90</video:duration>
+      <video:publication_date>2024-05-15</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>имиджевое видео</video:tag>
+      <video:tag>туризм</video:tag>
+      <video:category>Имиджевые ролики</video:category>
+    </video:video>
+  </url>
+
+  <!-- G-DRIVE АРЕНА -->
+  <url>
+    <loc>https://knyazevpro.com/portfolio.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://knyazevpro.com/assets/img/clients/G-Drive.png</video:thumbnail_loc>
+      <video:title>G-Drive Arena - Ивент-видео</video:title>
+      <video:description>Съёмка спортивного мероприятия на арене</video:description>
+      <video:content_loc>https://rutube.ru/video/74cffbbaef5caf1043813eb5e9c4362f/</video:content_loc>
+      <video:player_loc>https://rutube.ru/play/embed/74cffbbaef5caf1043813eb5e9c4362f/</video:player_loc>
+      <video:duration>75</video:duration>
+      <video:publication_date>2024-06-10</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>ивент</video:tag>
+      <video:tag>спорт</video:tag>
+      <video:category>Ивент-видео</video:category>
+    </video:video>
+  </url>
+
+</urlset>
+

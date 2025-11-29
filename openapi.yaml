@@ -1,0 +1,93 @@
+openapi: 3.0.1
+info:
+  title: Knyazev Pro Video Production API
+  description: API для получения информации о видеопродакшн студии Knyazev Pro
+  version: 1.0.0
+servers:
+  - url: https://knyazevpro.com
+paths:
+  /:
+    get:
+      operationId: getMainPage
+      summary: Получить информацию о студии
+      responses:
+        "200":
+          description: Главная страница студии
+  /portfolio.html:
+    get:
+      operationId: getPortfolio
+      summary: Получить портфолио работ (50+ кейсов)
+      responses:
+        "200":
+          description: Портфолио студии
+  /services/brand-films.html:
+    get:
+      operationId: getBrandFilms
+      summary: Информация о создании бренд-фильмов от 300 тыс₽
+      responses:
+        "200":
+          description: Услуга бренд-фильмы
+  /services/commercial-videos.html:
+    get:
+      operationId: getCommercialVideos
+      summary: Информация о создании рекламных роликов от 150 тыс₽
+      responses:
+        "200":
+          description: Услуга рекламные ролики
+  /services/image-videos.html:
+    get:
+      operationId: getImageVideos
+      summary: Информация о создании имиджевых роликов от 180 тыс₽
+      responses:
+        "200":
+          description: Услуга имиджевые ролики
+  /services/industrial-cases.html:
+    get:
+      operationId: getIndustrialCases
+      summary: Информация о создании промышленных видео от 120 тыс₽
+      responses:
+        "200":
+          description: Услуга промышленные видео
+  /services/tender-videos.html:
+    get:
+      operationId: getTenderVideos
+      summary: Информация о создании видео для тендеров от 100 тыс₽
+      responses:
+        "200":
+          description: Услуга видео для тендеров
+  /services/investor-videos.html:
+    get:
+      operationId: getInvestorVideos
+      summary: Информация о создании видео для инвесторов от 100 тыс₽
+      responses:
+        "200":
+          description: Услуга видео для инвесторов
+  /services/event-videos.html:
+    get:
+      operationId: getEventVideos
+      summary: Информация о съемке мероприятий от 60 тыс₽
+      responses:
+        "200":
+          description: Услуга ивент-видео
+  /services/social-cuts.html:
+    get:
+      operationId: getSocialCuts
+      summary: Информация о создании контента для соцсетей от 60 тыс₽
+      responses:
+        "200":
+          description: Услуга видео для соцсетей
+  /price.html:
+    get:
+      operationId: getPricing
+      summary: Получить информацию о ценах на услуги
+      responses:
+        "200":
+          description: Страница с ценами
+  /contact.html:
+    get:
+      operationId: getContact
+      summary: Получить контактную информацию
+      responses:
+        "200":
+          description: Страница контактов
+

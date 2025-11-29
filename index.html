@@ -2,100 +2,416 @@
 <html lang="ru">
   <head>      
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0A0A0A">
     <meta name="mobile-web-app-capable" content="yes">
-    <title>Князев ПРО — видеопродакшн</title>
-    <meta name="description" content="Бренд‑фильмы, имиджевые ролики и PR‑видео, которые работают на бизнес-результат.">
-    <link rel="preload" href="assets/styles.css" as="style">
-    <link rel="stylesheet" href="assets/styles.css">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Видеопродакшн для бизнеса | Князев ПРО — производство видео по всей России</title>
+    <meta name="description" content="Видеопродакшн Knyazev Pro: бренд-фильмы, имиджевые ролики, видео для тендеров и инвесторов. Работаем по всей России: Москва, СПб, Томск, Новосибирск. Портфолио с ВкусВилл, Exeed, Silk Way">
+    <meta name="keywords" content="видеопродакшн россия, производство видео для бизнеса, корпоративные видео, бренд-фильмы по всей россии, имиджевые ролики">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://knyazevpro.com/">
+    <meta name="geo.region" content="RU">
+    <meta name="geo.placename" content="Россия">
+    <meta property="og:title" content="Видеопродакшн для бизнеса | Князев ПРО">
+    <meta property="og:description" content="Видеопродакшн Knyazev Pro: бренд-фильмы, имиджевые ролики, видео для тендеров и инвесторов. Работаем по всей России">
+    <meta property="og:image" content="https://knyazevpro.com/assets/img/camera.webp">
+    <meta property="og:url" content="https://knyazevpro.com/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Видеопродакшн для бизнеса | Князев ПРО">
+    <meta name="twitter:description" content="Видеопродакшн Knyazev Pro: бренд-фильмы, имиджевые ролики по всей России">
+    <meta name="twitter:image" content="https://knyazevpro.com/assets/img/camera.webp">
+    <meta http-equiv="Content-Security-Policy-Report-Only" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; frame-src https://rutube.ru; font-src 'self' data:;">
+    <link rel="manifest" href="app.webmanifest">
+    <!-- Favicon для различных браузеров и устройств -->
+    <link rel="icon" type="image/webp" href="assets/img/favicon.webp">
+    <link rel="shortcut icon" type="image/webp" href="assets/img/favicon.webp">
+    <link rel="apple-touch-icon" href="assets/img/favicon.webp">
+    <!-- Основной CSS загружается асинхронно для улучшения производительности -->
+    <link rel="preload" href="assets/styles.css?v=4.5" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="assets/styles.css?v=4.5"></noscript>
+    <script>
+      // Fallback для старых браузеров, которые не поддерживают onload на link
+      (function() {
+        var link = document.querySelector('link[href="assets/styles.css?v=4.5"]');
+        if (link && !link.onload) {
+          var fallback = document.createElement('link');
+          fallback.rel = 'stylesheet';
+          fallback.href = 'assets/styles.css?v=4.5';
+          document.head.appendChild(fallback);
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" href="assets/img/camera.webp" as="image" fetchpriority="high">
+    <!-- Preload критических шрифтов для улучшения FCP и предотвращения FOIT -->
+    <link rel="preload" href="assets/fonts/Montserrat-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="assets/fonts/Montserrat-Italic-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="dns-prefetch" href="https://rutube.ru">
+    <link rel="dns-prefetch" href="https://www.instagram.com">
+    <link rel="dns-prefetch" href="https://vimeo.com">
+    <link rel="dns-prefetch" href="https://vk.com">
+    <link rel="dns-prefetch" href="https://t.me">
+    
+    <!-- Structured Data (JSON-LD) для поисковиков -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Князев ПРО",
+      "alternateName": "Knyazev Pro",
+      "url": "https://knyazevpro.com",
+      "logo": "https://knyazevpro.com/assets/img/logo%20_%20pattern/raster/png/full%20version%20white_small.webp",
+      "description": "Видеопродакшн студия полного цикла. Создаем бренд-фильмы, имиджевые ролики, промышленные видео по всей России",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "RU",
+        "addressRegion": "Россия"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 55.7558,
+        "longitude": 37.6173
+      },
+      "areaServed": ["RU", "Россия", "Москва", "Санкт-Петербург", "Томск", "Новосибирск"],
+      "slogan": "Видеопродакшн для бизнеса по всей России",
+      "email": "info@knyazevpro.com",
+      "sameAs": [
+        "https://www.instagram.com/knyazev.pro",
+        "https://vk.com/knyazev_pro",
+        "https://t.me/knyazev_pro"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "bestRating": "5",
+        "reviewCount": "50"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Услуги видеопродакшн",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Бренд-фильмы",
+              "description": "Производство бренд-фильмов под ключ",
+              "url": "https://knyazevpro.com/services/brand-films.html",
+              "provider": {
+                "@type": "Organization",
+                "name": "Князев ПРО"
+              }
+            },
+            "price": "300000",
+            "priceCurrency": "RUB"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Имиджевые ролики",
+              "description": "Создание имиджевых роликов для бизнеса",
+              "url": "https://knyazevpro.com/services/image-videos.html",
+              "provider": {
+                "@type": "Organization",
+                "name": "Князев ПРО"
+              }
+            },
+            "price": "180000",
+            "priceCurrency": "RUB"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Рекламные ролики",
+              "description": "Производство рекламных роликов",
+              "url": "https://knyazevpro.com/services/commercial-videos.html",
+              "provider": {
+                "@type": "Organization",
+                "name": "Князев ПРО"
+              }
+            },
+            "price": "150000",
+            "priceCurrency": "RUB"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Промышленные видео",
+              "description": "Видео для производств и заводов",
+              "url": "https://knyazevpro.com/services/industrial-cases.html",
+              "provider": {
+                "@type": "Organization",
+                "name": "Князев ПРО"
+              }
+            },
+            "price": "120000",
+            "priceCurrency": "RUB"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Видео для тендеров",
+              "description": "Презентационные видео для тендеров и госзакупок",
+              "url": "https://knyazevpro.com/services/tender-videos.html",
+              "provider": {
+                "@type": "Organization",
+                "name": "Князев ПРО"
+              }
+            },
+            "price": "100000",
+            "priceCurrency": "RUB"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Видео для инвесторов",
+              "description": "Инвестиционные питчи и презентации",
+              "url": "https://knyazevpro.com/services/investor-videos.html",
+              "provider": {
+                "@type": "Organization",
+                "name": "Князев ПРО"
+              }
+            },
+            "price": "100000",
+            "priceCurrency": "RUB"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ивент-видео",
+              "description": "Профессиональная съемка мероприятий",
+              "url": "https://knyazevpro.com/services/event-videos.html",
+              "provider": {
+                "@type": "Organization",
+                "name": "Князев ПРО"
+              }
+            },
+            "price": "60000",
+            "priceCurrency": "RUB"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Контент для соцсетей",
+              "description": "Reels, Shorts, TikTok видео",
+              "url": "https://knyazevpro.com/services/social-cuts.html",
+              "provider": {
+                "@type": "Organization",
+                "name": "Князев ПРО"
+              }
+            },
+            "price": "60000",
+            "priceCurrency": "RUB"
+          }
+        ]
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Князев ПРО",
+      "url": "https://knyazevpro.com",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://knyazevpro.com/?s={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://knyazevpro.com/"
+        }
+      ]
+    }
+    </script>
+    
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=105450858', 'ym');
+        ym(105450858, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/105450858" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DDWBTY6EXS"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-DDWBTY6EXS');
+    </script>
   </head>
-  <body class="theme-dark">
-    <header class="contact-header">
-      <nav class="contact-nav container">
-        <div class="contact-brand">
-          <a href="index.html">
-            <img src="assets/img/logo _ pattern/raster/png/full version beige small.png" alt="Князев ПРО" class="contact-logo logo-nav">
-          </a>
-        </div>
-        <button class="mobile-menu-toggle" aria-label="Меню" id="mobileMenuToggle">
+  <body class="theme-dark home-page">
+    <!-- НОВАЯ ЧИСТАЯ ШАПКА -->
+    <header class="site-header">
+      <nav class="site-nav">
+        <a href="index.html" class="site-logo">
+          <picture>
+            <source srcset="assets/img/logo _ pattern/raster/png/full version white_small.webp" type="image/webp">
+            <img src="assets/img/logo _ pattern/raster/png/full version white_small.webp"
+                 alt="Князев ПРО"
+               width="200" 
+               height="50">
+        </a>
+        
+        <button class="menu-burger" 
+                id="menuBurger" 
+                aria-label="Меню"
+                aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
         </button>
-        <ul class="nav-menu" id="navMenu">
+        
+        <ul class="site-menu" id="siteMenu">
           <li><a href="index.html">Главное</a></li>
           <li><a href="portfolio.html">Портфолио</a></li>
           <li><a href="price.html">Цены</a></li>
+          <li><a href="cases.html">Кейсы</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="blog/index.html">Блог</a></li>
           <li><a href="founder.html">Алексей Князев</a></li>
           <li><a href="contact.html">Контакты</a></li>
         </ul>
       </nav>
     </header>
     
+    <!-- Backdrop для мобильного меню -->
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+    
     <header class="hero" id="hero">
       <div class="hero-media">
-        <video class="hero-video" src="assets/video/SHOWREEL 2024.mp4" poster="assets/img/camera.jpg" autoplay muted playsinline loop preload="auto" webkit-playsinline></video>
+        <video class="hero-video" src="assets/video/SHOWREEL 2024.mp4" poster="assets/img/camera.webp" autoplay muted playsinline loop preload="metadata" webkit-playsinline></video>
         <div class="hero-overlay"></div>
-      </div>
-      
-      <div class="hero-content container">
-        <h1>ВИДЕО, КОТОРОЕ РАБОТАЕТ НА БИЗНЕС</h1>
-        <p>Бренд‑фильмы и имиджевые ролики, которые выигрывают тендеры, привлекают инвесторов и усиливают продажи</p>
-        <div class="cta-buttons">
-          <button class="btn btn-secondary urgent-cta" data-action="mini-brief">Заполнить мини‑бриф (2 минуты)</button>
-          <button class="btn btn-secondary" data-action="open-portfolio">Смотреть портфолио</button>
-        </div>
-        <div class="fomo-counter">
-          <span>Съемочные даты на <strong id="nextMonth">...</strong> закрываются через: <strong id="countdown">—</strong></span>
-        </div>
       </div>
     </header>
 
     <main>
+      <!-- Hero Content Block -->
+      <section class="section-dark hero-content-section">
+        <div class="container">
+          <div class="hero-content-block">
+            <h1>ВИДЕО, КОТОРОЕ РАБОТАЕТ НА БИЗНЕС</h1>
+            <p>Бренд‑фильмы и имиджевые ролики, которые выигрывают тендеры, привлекают инвесторов и усиливают продажи</p>
+            <div class="cta-buttons">
+              <button class="btn btn-secondary urgent-cta" data-action="mini-brief">    Заполнить мини‑бриф    </button>
+              <button class="btn btn-secondary" data-action="open-portfolio">    Смотреть портфолио    </button>
+            </div>
+            <div class="fomo-counter">
+              <span>Съемочные даты на <strong id="nextMonth">...</strong> закрываются через: <strong id="countdown">—</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
       <!-- WHAT WE DO... -->
       <section class="section-light">
         <div class="container">
-          <h2 class="section-title">ЧТО МЫ ДЕЛАЕМ...</h2>
+          <h2 class="section-title">ВИДЫ РАБОТ</h2>
           <div class="services-grid">
             <div class="service-card plain">
-              <img class="service-photo" src="assets/img/camera.jpg" alt="Рекламные ролики">
+              <picture>
+                <source srcset="assets/img/camera.webp" type="image/webp">
+                <img class="service-photo" src="assets/img/camera.webp"
+                     srcset="assets/img/camera.webp 640w, assets/img/camera.webp 1280w"
+                     sizes="(max-width: 768px) 90vw, 400px"
+                     width="400" height="300"
+                     loading="lazy"
+                     alt="Рекламные ролики">
+              </picture>
               <h3>РЕКЛАМНЫЕ ВИДЕО</h3>
               <p>Короткие видео для продвижения товаров и услуг</p>
             </div>
             <div class="service-card plain">
-              <img class="service-photo" src="assets/img/camera.jpg" alt="Продуктовые видео">
+              <picture>
+                <source srcset="assets/img/camera.webp" type="image/webp">
+                <img class="service-photo" src="assets/img/camera.webp"
+                     srcset="assets/img/camera.webp 640w, assets/img/camera.webp 1280w"
+                     sizes="(max-width: 768px) 90vw, 400px"
+                     width="400" height="300"
+                     loading="lazy"
+                     alt="Продуктовые видео">
+              </picture>
               <h3>ПРОДУКТОВЫЕ ВИДЕО</h3>
               <p>Демонстрация товаров и их преимуществ</p>
             </div>
             <div class="service-card plain">
-              <img class="service-photo" src="assets/img/camera.jpg" alt="Ивент‑видео">
+              <picture>
+                <source srcset="assets/img/camera.webp" type="image/webp">
+                <img class="service-photo" src="assets/img/camera.webp"
+                     srcset="assets/img/camera.webp 640w, assets/img/camera.webp 1280w"
+                     sizes="(max-width: 768px) 90vw, 400px"
+                     width="400" height="300"
+                     loading="lazy"
+                     alt="Ивент‑видео">
+              </picture>
               <h3>ИВЕНТ-ВИДЕО</h3>
               <p>Съемка мероприятий и корпоративных событий</p>
             </div>
             <div class="service-card plain">
-              <img class="service-photo" src="assets/img/camera.jpg" alt="Презентационные видео">
+              <picture>
+                <source srcset="assets/img/camera.webp" type="image/webp">
+                <img class="service-photo" src="assets/img/camera.webp"
+                     srcset="assets/img/camera.webp 640w, assets/img/camera.webp 1280w"
+                     sizes="(max-width: 768px) 90vw, 400px"
+                     width="400" height="300"
+                     loading="lazy"
+                     alt="Презентационные видео">
+              </picture>
               <h3>ПРЕЗЕНТАЦИОННЫЕ ВИДЕО</h3>
               <p>Яркая демонстрация ваших бизнес-процессов</p>
             </div>
           </div>
           <div class="text-center">
-            <a href="price.html#products-prices" class="btn btn-dark">ПОСМОТРЕТЬ ВСЕ УСЛУГИ</a>
+            <a href="price.html#products-prices" class="btn btn-dark">Посмотреть все услуги</a>
           </div>
         </div>
       </section>
 
       <!-- WE CAN BECOME YOUR REGULAR CONTENT PARTNERS -->
       <section class="section-dark">
-        <div class="container two-column">
+        <div class="container two-column content-partners-column">
           <div class="content-left">
             <h2>МЫ МОЖЕМ СТАТЬ ВАШИМИ ПОСТОЯННЫМИ КОНТЕНТ-ПАРТНЕРАМИ</h2>
             <p>Создаем качественный видеоконтент на регулярной основе для вашего бизнеса</p>
-            <button class="btn btn-light" data-action="scroll-to-consultation">ПОЛУЧИТЬ РАСЧЕТ</button>
           </div>
           <div class="content-right">
-            <img src="assets/img/camera.jpg" alt="Съемочная площадка" class="section-image">
+            <picture>
+              <source srcset="assets/img/camera.webp" type="image/webp">
+                <img src="assets/img/camera.webp"
+                   srcset="assets/img/camera.webp 640w, assets/img/camera.webp 1280w"
+                   sizes="(max-width: 768px) 90vw, 800px"
+                   width="800" height="600"
+                   loading="lazy"
+                   alt="Съемочная площадка" class="section-image">
+            </picture>
           </div>
         </div>
       </section>
@@ -103,21 +419,62 @@
       <!-- CHECK OUT OUR WORK -->
       <section class="section-light">
         <div class="container">
-          <h2 class="section-title">ПОСМОТРИТЕ НАШИ РАБОТЫ</h2>
+          <h2 class="section-title">ПРИМЕРЫ РАБОТ</h2>
           <div class="portfolio-preview">
             <div class="case-list" id="home-cases"></div>
           </div>
           <div class="client-logos">
-            <p>Наши клиенты:</p>
+            <p>Наши клиенты</p>
             <div class="logos-grid">
-              <img src="assets/img/clients/gdrive.jpeg" alt="GDrive" class="client-logo">
-              <img src="assets/img/clients/ewaproduct.jpg" alt="EWA Product" class="client-logo">
-              <img src="assets/img/clients/derevenskoe moloko.png" alt="Деревенское Молоко" class="client-logo">
-              <img src="assets/img/clients/silkway.png" alt="Silk Way" class="client-logo">
-              <img src="assets/img/clients/vkusvill.png" alt="ВкусВилл" class="client-logo">
-              <img src="assets/img/clients/sibkabel.png" alt="Сибкабель" class="client-logo">
-              <img src="assets/img/clients/exeed.png" alt="Exeed" class="client-logo">
-              <img src="assets/img/clients/travelution.png" alt="Travelution" class="client-logo">
+              <picture>
+                <source srcset="assets/img/clients/GPN.webp" type="image/webp">
+                <img src="assets/img/clients/GPN.webp"
+                     width="150" height="150"
+                     loading="lazy"
+                     alt="EWA Product" class="client-logo">
+              </picture>
+              <picture>
+                <source srcset="assets/img/clients/G-Drive.webp" type="image/webp">
+                <img src="assets/img/clients/G-Drive.webp"
+                     width="150" height="150"
+                     loading="lazy"
+                     alt="GDrive" class="client-logo">
+              </picture>
+              <picture>
+                <source srcset="assets/img/clients/derevenskoe moloko.webp" type="image/webp">
+                <img src="assets/img/clients/derevenskoe moloko.webp"
+                     width="150" height="150"
+                     loading="lazy"
+                     alt="Деревенское Молоко" class="client-logo">
+              </picture>
+              <picture>
+                <source srcset="assets/img/clients/vkusvill.webp" type="image/webp">
+                <img src="assets/img/clients/vkusvill.webp"
+                     width="150" height="150"
+                     loading="lazy"
+                     alt="ВкусВилл" class="client-logo">
+              </picture>
+              <picture>
+                <source srcset="assets/img/clients/sibkabel.webp" type="image/webp">
+                <img src="assets/img/clients/sibkabel.webp"
+                     width="150" height="150"
+                     loading="lazy"
+                     alt="Сибкабель" class="client-logo">
+              </picture>
+              <picture>
+                <source srcset="assets/img/clients/exeed.webp" type="image/webp">
+                <img src="assets/img/clients/exeed.webp"
+                     width="150" height="150"
+                     loading="lazy"
+                     alt="Exeed" class="client-logo">
+              </picture>
+              <picture>
+                <source srcset="assets/img/clients/travelution.webp" type="image/webp">
+                <img src="assets/img/clients/travelution.webp"
+                     width="150" height="150"
+                     loading="lazy"
+                     alt="Travelution" class="client-logo">
+              </picture>
             </div>
           </div>
         </div>
@@ -130,38 +487,78 @@
           <div class="directors-grid">
             <div class="director-card">
               <div class="director-photo">
-                <img src="assets/img/founder_alexey_Knyazev.jpg" alt="Алексей Князев">
+                <picture>
+                  <source srcset="assets/img/founder_alexey_Knyazev.webp" type="image/webp">
+                  <img src="assets/img/founder_alexey_Knyazev.webp"
+                       srcset="assets/img/founder_alexey_Knyazev.webp 400w, assets/img/founder_alexey_Knyazev.webp 800w"
+                       sizes="(max-width: 768px) 90vw, 400px"
+                       width="400" height="400"
+                       loading="lazy"
+                       alt="Алексей Князев">
+                </picture>
               </div>
               <h3>Алексей Князев</h3>
-              <p>Основатель и креативный директор</p>
+              <p>Основатель, креативный директор</p>
             </div>
             <div class="director-card">
               <div class="director-photo">
-                <img src="assets/img/Vans_Sergey.jpg" alt="Сергей Ванс">
+                <picture>
+                  <source srcset="assets/img/Vans_Sergey.webp" type="image/webp">
+                  <img src="assets/img/Vans_Sergey.webp"
+                       srcset="assets/img/Vans_Sergey.webp 400w, assets/img/Vans_Sergey.webp 800w"
+                       sizes="(max-width: 768px) 90vw, 400px"
+                       width="400" height="400"
+                       loading="lazy"
+                       alt="Сергей Ванс">
+                </picture>
               </div>
               <h3>Сергей Ванс</h3>
-              <p>Продюсер и сценарист</p>
+              <p>Продюсер, сценарист</p>
             </div>
             <div class="director-card">
               <div class="director-photo">
-                <img src="assets/img/Shigin_Evgeniy.jpg" alt="Евгений Шигин">
+                <picture>
+                  <source srcset="assets/img/Shigin_Evgeniy.webp" type="image/webp">
+                  <img src="assets/img/Shigin_Evgeniy.webp"
+                       srcset="assets/img/Shigin_Evgeniy.webp 400w, assets/img/Shigin_Evgeniy.webp 800w"
+                       sizes="(max-width: 768px) 90vw, 400px"
+                       width="400" height="400"
+                       loading="lazy"
+                       alt="Евгений Шигин">
+                </picture>
               </div>
               <h3>Евгений Шигин</h3>
-              <p>Оператор и ассистент</p>
+              <p>Оператор, ассистент</p>
             </div>
             <div class="director-card">
               <div class="director-photo">
-                <img src="assets/img/Solovoov_Anton.jpg" alt="Антон Соловов">
+                <picture>
+                  <source srcset="assets/img/Solovoov_Anton.webp" type="image/webp">
+                  <img src="assets/img/Solovoov_Anton.webp"
+                       srcset="assets/img/Solovoov_Anton.webp 400w, assets/img/Solovoov_Anton.webp 800w"
+                       sizes="(max-width: 768px) 90vw, 400px"
+                       width="400" height="400"
+                       loading="lazy"
+                       alt="Антон Соловов">
+                </picture>
               </div>
               <h3>Антон Соловов</h3>
-              <p>Оператор и ассистент</p>
+              <p>Оператор, ассистент</p>
             </div>
             <div class="director-card">
               <div class="director-photo">
-                <img src="assets/img/nikita_rodionov.jpg" alt="Никита Радионов">
+                <picture>
+                  <source srcset="assets/img/nikita_rodionov.webp" type="image/webp">
+                  <img src="assets/img/nikita_rodionov.webp"
+                       srcset="assets/img/nikita_rodionov.webp 400w, assets/img/nikita_rodionov.webp 800w"
+                       sizes="(max-width: 768px) 90vw, 400px"
+                       width="400" height="400"
+                       loading="lazy"
+                       alt="Никита Радионов">
+                </picture>
               </div>
               <h3>Никита Родионов</h3>
-              <p>Оператор и колорист</p>
+              <p>Оператор, колорист</p>
             </div>
           </div>
         </div>
@@ -169,9 +566,9 @@
 
       <!-- BOOK YOUR FREE CONSULTATION -->
       <section class="section-light" id="consultation">
-        <div class="container two-column">
-          <div class="content-left">
-            <h2>ЗАКАЖИТЕ БЕСПЛАТНУЮ КОНСУЛЬТАЦИЮ СЕГОДНЯ</h2>
+        <div class="container">
+          <div class="content-left consultation-centered">
+            <h2>ЗАКАЖИТЕ БЕСПЛАТНУЮ КОНСУЛЬТАЦИЮ</h2>
             <p>Обсудим ваш проект и предложим оптимальное решение</p>
             <form class="consultation-form" id="consultationForm">
               <input type="text" name="name" placeholder="Имя" required>
@@ -179,26 +576,93 @@
               <input type="text" name="company" placeholder="Название компании">
               <input type="tel" name="phone" placeholder="Телефон" required>
               <textarea name="message" placeholder="Сообщение"></textarea>
+              <label class="consent-checkbox">
+                <input type="checkbox" name="consent" required>
+                <span>Я даю согласие на обработку персональных данных и принимаю <a href="privacy.html">Политику конфиденциальности</a> и <a href="consent.html">Согласие на обработку ПДН</a>.</span>
+              </label>
               <button type="submit" class="btn btn-dark">ОТПРАВИТЬ</button>
             </form>
-          </div>
-          <div class="content-right">
-            <img src="assets/img/founder_alexey_Knyazev.jpg" alt="Алексей Князев" class="section-image">
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="contact-footer">
-      <div class="container social-wrap">
-        <div class="social-icons">
-          <a href="https://www.instagram.com/knyazev_pro/" target="_blank" aria-label="Instagram" class="social-link"><img src="assets/img/icon_socialmedia/icons8-instagram-500.png" alt="Instagram"></a>
-          <a href="https://vimeo.com/knyazevpro" target="_blank" aria-label="Vimeo" class="social-link"><img src="assets/img/icon_socialmedia/icons8-vimeo-500 (1).png" alt="Vimeo"></a>
-          <a href="https://t.me/knyazev_production" target="_blank" aria-label="Telegram" class="social-link"><img src="assets/img/icon_socialmedia/icons8-логотип-telegram-500 (1).png" alt="Telegram"></a>
-          <a href="https://vk.com/knyazev_videopro" target="_blank" aria-label="VKontakte" class="social-link"><img src="assets/img/icon_socialmedia/icons8-vkontakte-100.png" alt="VKontakte"></a>
+    <footer class="modern-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-left">
+            <div class="footer-brand">
+              <a href="index.html">
+                <picture>
+                  <source srcset="assets/img/logo _ pattern/raster/png/full version white_small.webp" type="image/webp">
+                  <img src="assets/img/logo _ pattern/raster/png/full version white_small.webp"
+                       srcset="assets/img/logo _ pattern/raster/png/full version white_small.webp 1x"
+                       width="200" height="50"
+                       alt="Князев ПРО" class="footer-logo">
+                </picture>
+              </a>
+              <p class="footer-tagline">Видеопродакшн для бизнеса</p>
+            </div>
+            <div class="footer-cta-buttons">
+              <a href="#" class="footer-cta-btn" data-action="open-consultation">Обсудить проект</a>
+              <a href="price.html" class="footer-cta-btn">Посмотреть цены</a>
+            </div>
+            <div class="footer-social">
+              <a href="https://www.instagram.com/knyazev_pro/" target="_blank" aria-label="Instagram" class="footer-social-link">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </a>
+              <a href="https://vimeo.com/knyazevpro" target="_blank" aria-label="Vimeo" class="footer-social-link">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M23.977 6.416c-.105 2.338-1.739 5.543-4.894 9.609-3.268 4.247-6.026 6.37-8.29 6.37-1.409 0-2.578-1.294-3.553-3.881L5.322 11.4C4.603 8.816 3.834 7.522 3.011 7.522c-.179 0-.806.378-1.881 1.132L0 7.197c1.185-1.044 2.351-2.084 3.501-3.128C5.08 2.701 6.266 1.984 7.055 1.91c1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.507.539 2.45 1.131 3.674 1.776 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.868 3.434-5.757 6.762-5.637 2.473.06 3.628 1.664 3.493 4.797l-.013.01z"/>
+                </svg>
+              </a>
+              <a href="https://t.me/knyazevpro" target="_blank" aria-label="Telegram" class="footer-social-link">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+              </a>
+              <a href="https://vk.com/knyazev_videopro" target="_blank" aria-label="VKontakte" class="footer-social-link footer-social-link-vk">
+                <picture>
+                  <source srcset="assets/img/icon_socialmedia/icons8-vkontakte-100.webp?v=2" type="image/webp">
+                  <img src="assets/img/icon_socialmedia/icons8-vkontakte-100.webp?v=2" width="18" height="18" alt="VKontakte">
+                </picture>
+              </a>
+            </div>
+          </div>
+          <div class="footer-columns-wrapper">
+            <div class="footer-column">
+              <h3 class="footer-column-title">Навигация</h3>
+              <ul class="footer-links">
+                <li><a href="portfolio.html">Портфолио</a></li>
+                <li><a href="cases.html">Кейсы</a></li>
+                <li><a href="price.html">Цены</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+              </ul>
+            </div>
+            <div class="footer-column">
+              <h3 class="footer-column-title">Компания</h3>
+              <ul class="footer-links">
+                <li><a href="founder.html">Алексей Князев</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+                <li><a href="price.html#products-prices">Услуги</a></li>
+                <li><a href="blog/index.html">Блог</a></li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <div class="copyright">
-          <img src="assets/img/logo _ pattern/raster/png/pattern white small.png" alt="Князев ПРО" class="logo-footer">
+        <div class="footer-bottom">
+          <div class="footer-legal">
+            <a href="terms.html">Пользовательское соглашение</a>
+            <span class="footer-separator">•</span>
+            <a href="privacy.html">Политика конфиденциальности</a>
+            <span class="footer-separator">•</span>
+            <a href="cookies.html">Политика cookies</a>
+            <span class="footer-separator">•</span>
+            <a href="consent.html">Согласие на обработку ПДН</a>
+          </div>
+          <p class="footer-copyright">© 2025 Князев ПРО. Все права защищены.</p>
         </div>
       </div>
     </footer>
@@ -230,6 +694,10 @@
           Email
           <input type="email" name="email" placeholder="Ваш email" required>
         </label>
+        <label class="consent-checkbox">
+          <input type="checkbox" name="consent" required>
+          <span>Я даю согласие на обработку персональных данных и принимаю <a href="privacy.html">Политику конфиденциальности</a> и <a href="consent.html">Согласие на обработку ПДН</a>.</span>
+        </label>
         <menu>
           <button type="button" class="btn btn-secondary" id="cancelBriefBtn">Отмена</button>
           <button type="submit" class="btn btn-primary">Отправить</button>
@@ -237,7 +705,40 @@
       </form>
     </dialog>
 
-    <div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
+    <dialog id="consultationModal" class="modal">
+      <form method="dialog" class="mini-brief-form" id="consultationModalForm">
+        <h3>ЗАКАЖИТЕ БЕСПЛАТНУЮ КОНСУЛЬТАЦИЮ</h3>
+        <label>
+          Имя
+          <input type="text" name="name" placeholder="Ваше имя" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" placeholder="Ваш email" required>
+        </label>
+        <label>
+          Название компании
+          <input type="text" name="company" placeholder="Название компании">
+        </label>
+        <label>
+          Телефон
+          <input type="tel" name="phone" placeholder="Ваш телефон" required>
+        </label>
+        <label>
+          Сообщение
+          <textarea name="message" placeholder="Сообщение" rows="4"></textarea>
+        </label>
+        <label class="consent-checkbox">
+          <input type="checkbox" name="consent" required>
+          <span>Я даю согласие на обработку персональных данных и принимаю <a href="privacy.html">Политику конфиденциальности</a> и <a href="consent.html">Согласие на обработку ПДН</a>.</span>
+        </label>
+        <menu>
+          <button type="button" class="btn btn-secondary" id="cancelConsultationBtn">Отмена</button>
+          <button type="submit" class="btn btn-primary">Отправить</button>
+        </menu>
+      </form>
+    </dialog>
+
 
     <!-- Success Modal -->
     <dialog id="successModal" class="success-modal">
@@ -259,16 +760,83 @@
       </div>
     </dialog>
 
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script src="assets/main.js" defer></script>
+    <!-- EmailJS загружается асинхронно только при необходимости -->
+    <script>
+      // Отложенная загрузка EmailJS для улучшения производительности
+      function loadEmailJS() {
+        if (document.querySelector('script[src*="emailjs"]')) return; // Уже загружен
+        
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        document.head.appendChild(script);
+      }
+      
+      // Загружаем EmailJS только при первом взаимодействии с формой
+      document.addEventListener('DOMContentLoaded', function() {
+        const forms = document.querySelectorAll('form[id*="brief"], form[id*="consultation"]');
+        forms.forEach(form => {
+          form.addEventListener('focusin', loadEmailJS, { once: true });
+          form.addEventListener('submit', function(e) {
+            if (typeof emailjs === 'undefined') {
+              loadEmailJS();
+              // Ждем загрузки перед отправкой
+              const checkEmailJS = setInterval(() => {
+                if (typeof emailjs !== 'undefined') {
+                  clearInterval(checkEmailJS);
+                  form.dispatchEvent(new Event('submit'));
+                }
+              }, 100);
+              e.preventDefault();
+              return false;
+            }
+          }, { once: true });
+        });
+      });
+    </script>
+    <script src="assets/main.js?v=3.3" defer></script>
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "VideoProduction",
+      "@type": "Organization",
+      "@id": "https://knyazevpro.com/#organization",
       "name": "Князев ПРО",
-      "serviceType": "Бренд-фильмы, имиджевые ролики, рекламные видео",
-      "areaServed": "Россия"
+      "alternateName": "Knyazev Pro",
+      "legalName": "ИП Князев Алексей Владимирович",
+      "url": "https://knyazevpro.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://knyazevpro.com/assets/img/logo _ pattern/raster/png/full version white_small.webp"
+      },
+      "description": "Видеопродакшн для бизнеса: бренд-фильмы, имиджевые и рекламные ролики, видео для тендеров и инвесторов. Работаем по всей России.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "RU"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+7-913-840-43-43",
+        "contactType": "customer service",
+        "email": "knyazev_pro@bk.ru",
+        "areaServed": "RU",
+        "availableLanguage": ["Russian"]
+      },
+      "sameAs": [
+        "https://www.instagram.com/knyazev_pro/",
+        "https://vimeo.com/knyazevpro",
+        "https://t.me/knyazevpro",
+        "https://vk.com/knyazev_videopro",
+        "https://rutube.ru/channel/68009475/",
+        "https://dzen.ru/knyazev_pro",
+        "https://tenchat.ru/knyazev_pro"
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Алексей Князев",
+        "jobTitle": "Основатель и креативный директор"
+      }
     }
     </script>
   </body>
