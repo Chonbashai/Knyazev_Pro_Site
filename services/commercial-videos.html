@@ -47,7 +47,7 @@
       gtag('config', 'G-DDWBTY6EXS');
     </script>
   </head>
-  <body class="theme-dark">
+  <body class="theme-dark services-page">
     <!-- НОВАЯ ЧИСТАЯ ШАПКА -->
     <header class="site-header">
       <nav class="site-nav">
@@ -71,7 +71,7 @@
         
         <ul class="site-menu" id="siteMenu">
           <li><a href="../index.html">Главное</a></li>
-          <li><a href="../portfolio.html">Портфолио</a></li>
+          <li><a href="../pages/portfolio.html">Портфолио</a></li>
           <li><a href="../price.html">Цены</a></li>
           <li><a href="../cases.html">Кейсы</a></li>
           <li><a href="../faq.html">FAQ</a></li>
@@ -92,14 +92,20 @@
         <div class="container">
           <p style="font-size:1.1rem;line-height:1.8;max-width:900px;margin:0 auto 32px">
             Рекламный ролик — это не просто видео, это инструмент, который продаёт, повышает узнаваемость и формирует образ вашего бренда.
+          </p>
+          <p style="font-size:1.1rem;line-height:1.8;max-width:900px;margin:0 auto 32px">
             Студия <strong>Knyazev Pro</strong> создаёт рекламные видео под ключ — от концепции и сценария до съёмки, озвучки и финального монтажа.
           </p>
           <p style="font-size:1.1rem;line-height:1.8;max-width:900px;margin:0 auto 32px">
-            Мы работаем в форматах: ТВ-реклама, digital-видео, ролики для соцсетей и YouTube. Реклама товаров, услуг, брендов, компаний, мероприятий.
-            Визуальные истории, которые запоминаются и вызывают доверие.
+            Мы работаем в форматах: ТВ-реклама, digital-видео, ролики для соцсетей и YouTube.
+          </p>
+          <p style="font-size:1.1rem;line-height:1.8;max-width:900px;margin:0 auto 32px">
+            Реклама товаров, услуг, брендов, компаний, мероприятий. Визуальные истории, которые запоминаются и вызывают доверие.
+          </p>
+          <p style="font-size:1.1rem;line-height:1.8;max-width:900px;margin:0 auto 32px">
+            Наши проекты отличаются <strong>высоким кинематографическим качеством</strong>, детальной работой с эмоциями и динамичным монтажом.
           </p>
           <p style="font-size:1.1rem;line-height:1.8;max-width:900px;margin:0 auto">
-            Наши проекты отличаются <strong>высоким кинематографическим качеством</strong>, детальной работой с эмоциями и динамичным монтажом.
             Работаем по всей России: <strong>Томск, Москва, Санкт-Петербург, Новосибирск, Екатеринбург, Казань и другие города.</strong>
           </p>
           <div class="text-center" style="margin-top:48px">
@@ -177,7 +183,7 @@
             </div>
           </div>
           <div class="text-center" style="margin-top:32px">
-            <a href="../portfolio.html#pr" class="btn btn-dark" style="border-radius:999px;font-size:14px;padding:12px 28px">Смотреть все рекламные видео</a>
+            <a href="../pages/portfolio.html#pr" class="btn btn-dark" style="border-radius:999px;font-size:14px;padding:12px 28px">Смотреть все рекламные видео</a>
           </div>
         </div>
       </section>
@@ -224,8 +230,8 @@
       </section>
 
       <section class="section-light" id="consultation">
-        <div class="container two-column">
-          <div class="content-left">
+        <div class="container">
+          <div class="content-left consultation-centered">
             <h2>Хотите ролик, который будет продавать?</h2>
             <p>Оставьте заявку — подберём идею, бюджет и сроки уже сегодня</p>
             <form class="consultation-form">
@@ -233,16 +239,12 @@
               <input type="email" name="email" placeholder="Email" required>
               <input type="tel" name="phone" placeholder="Телефон" required>
               <textarea name="message" placeholder="Расскажите о проекте"></textarea>
-              <label class="consent-checkbox" style="display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:12px!important;margin-top:8px;margin-bottom:8px">
-                <input type="checkbox" name="consent" required style="width:auto!important;min-width:18px;height:18px;margin-top:2px;flex-shrink:0;cursor:pointer">
-                <span style="font-size:13px;line-height:1.5;color:var(--muted);flex:1">Я даю согласие на обработку персональных данных и принимаю <a href="/privacy.html">Политику конфиденциальности</a> и <a href="/consent.html">Согласие на обработку ПДН</a>.</span>
+              <label class="consent-checkbox">
+                <input type="checkbox" name="consent" required>
+                <span>Я даю согласие на обработку персональных данных и принимаю <a href="../legal/privacy.html">Политику конфиденциальности</a> и <a href="../legal/consent.html">Согласие на обработку ПДН</a>.</span>
               </label>
-              <button type="submit" class="btn btn-light" style="border-radius:999px;font-size:14px;padding:12px 28px">ОТПРАВИТЬ</button>
+              <button type="submit" class="btn btn-dark">ОТПРАВИТЬ</button>
             </form>
-          </div>
-          <div class="content-right">
-            <img src="../assets/img/camera.webp" width="800" height="600" loading="lazy" 
-                 alt="Съемка рекламного видео" class="section-image">
           </div>
         </div>
       </section>
@@ -320,7 +322,7 @@
             <div class="footer-column">
               <h3 class="footer-column-title">Навигация</h3>
               <ul class="footer-links">
-                <li><a href="../portfolio.html">Портфолио</a></li>
+                <li><a href="../pages/portfolio.html">Портфолио</a></li>
                 <li><a href="../cases.html">Кейсы</a></li>
                 <li><a href="../price.html">Цены</a></li>
                 <li><a href="../faq.html">FAQ</a></li>

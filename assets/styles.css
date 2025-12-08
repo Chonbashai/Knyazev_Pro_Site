@@ -99,19 +99,19 @@ h1, h2, h3, h4, h5, h6 {
 .hero-watermark{position:absolute;right:24px;bottom:24px;height:600px;width:auto;opacity:.07;pointer-events:none;z-index:0;max-width:80%;max-height:80vh;object-fit:contain}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);cursor:pointer;transition:transform .15s ease,background .2s;touch-action:manipulation;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);cursor:pointer;transition:transform .15s ease,background .2s;touch-action:manipulation;text-decoration:none;height:36px;box-sizing:border-box}
 .btn:hover{transform:translateY(-1px)}
 button{touch-action:manipulation}
-.btn-primary{background:var(--brand);color:#0A0A0A;border-color:transparent}
-.btn-secondary{background:transparent}
-.btn-large{padding:14px 22px;font-size:18px}
+.btn-primary{background:var(--brand);color:#0A0A0A;border-color:transparent;height:36px;box-sizing:border-box}
+.btn-secondary{background:transparent;height:36px;box-sizing:border-box}
+.btn-large{padding:14px 22px;font-size:18px;height:36px;box-sizing:border-box}
 .btn-call,.btn-telegram,.btn-whatsapp{display:inline-block;text-decoration:none}
 
 .cta-buttons{display:flex;gap:12px;flex-wrap:wrap}
-.cta-buttons .btn{padding:16px 24px;font-size:16px;background:transparent;border:1px solid var(--brand);color:var(--brand);font-weight:500}
-.hero .cta-buttons .btn{border-radius:999px;font-size:14px;padding:12px 28px}
-.hero-content-block .cta-buttons .btn{border-radius:999px;font-size:14px;padding:12px 28px;border:1px solid var(--brand);color:var(--brand);background:transparent}
-.section-dark .hero-content-block .cta-buttons .btn{border:1px solid var(--brand);color:var(--brand)}
+.cta-buttons .btn{padding:16px 24px;font-size:16px;background:transparent;border:1px solid var(--brand);color:var(--brand);font-weight:500;height:36px;box-sizing:border-box}
+.hero .cta-buttons .btn{border-radius:999px;font-size:14px;padding:12px 28px;height:36px;box-sizing:border-box}
+.hero-content-block .cta-buttons .btn{border-radius:999px;font-size:14px;padding:12px 28px;border:1px solid #E0E0E0;color:#E0E0E0;background:transparent;height:36px;box-sizing:border-box}
+.section-dark .hero-content-block .cta-buttons .btn{border:1px solid #E0E0E0;color:#E0E0E0}
 .hero-content-section{background-color:#0A0A0A !important;background-image:none !important}
 .hero-content-block{text-align:center;padding:0}
 .hero-content-block h1{font-size:38px;font-weight:800;margin-bottom:16px;line-height:1.2}
@@ -123,13 +123,16 @@ button{touch-action:manipulation}
 
 /* Sections */
 /* Базовое правило для секций (кроме главной страницы) */
-body:not(.home-page):not(.price-page):not(.portfolio-page):not(.faq-page):not(.cases-page) section{padding:24px 24px;width:100%;max-width:100vw;overflow-x:hidden;position:relative}
-/* Для главной страницы, страницы цен, портфолио, FAQ и cases padding устанавливается отдельными правилами */
+body:not(.home-page):not(.price-page):not(.contact-page):not(.portfolio-page):not(.faq-page):not(.cases-page):not(.blog-page):not(.services-page) section{padding:24px 24px;width:100%;max-width:100vw;overflow-x:hidden;position:relative}
+/* Для главной страницы, страницы цен, контактов, портфолио, FAQ, cases, блога и сервисов padding устанавливается отдельными правилами */
 .home-page section,
 .price-page section,
+.contact-page section,
 .portfolio-page section,
 .faq-page section,
-.cases-page section{width:100%;max-width:100vw;overflow-x:hidden;position:relative}
+.cases-page section,
+.blog-page section,
+.services-page section{width:100%;max-width:100vw;overflow-x:hidden;position:relative}
 .section-light{
   background-color:#E0E0E0;
   background-image:
@@ -139,8 +142,8 @@ body:not(.home-page):not(.price-page):not(.portfolio-page):not(.faq-page):not(.c
   background-size:auto;
   color:#000;
 }
-/* Уменьшение верхнего отступа в разделе "ВИДЫ РАБОТ" для всех версий (кроме главной страницы, страницы цен и портфолио) */
-body:not(.home-page):not(.price-page):not(.portfolio-page):not(.faq-page):not(.cases-page) main > section.section-light:first-of-type{
+/* Уменьшение верхнего отступа в разделе "ВИДЫ РАБОТ" для всех версий (кроме главной страницы, страницы цен, контактов и портфолио) */
+body:not(.home-page):not(.price-page):not(.contact-page):not(.portfolio-page):not(.faq-page):not(.cases-page):not(.blog-page):not(.services-page) main > section.section-light:first-of-type{
   padding-top:16px !important;
   padding-bottom:16px !important;
 }
@@ -153,7 +156,9 @@ body:not(.home-page):not(.price-page):not(.portfolio-page):not(.faq-page):not(.c
 .home-page main > section.section-dark:not(:has(.directors-grid)),
 .price-page main > section.section-dark,
 .faq-page main > section.section-dark,
-.cases-page main > section.section-dark{
+.cases-page main > section.section-dark,
+.blog-page main > section.section-dark,
+.services-page main > section.section-dark{
   background: linear-gradient(135deg, var(--bg) 0%, var(--bg-2) 100%);
 }
 /* Исключаем раздел "Команда" - возвращаем обычный фон */
@@ -165,7 +170,9 @@ body:not(.home-page):not(.price-page):not(.portfolio-page):not(.faq-page):not(.c
 .home-page main > section.section-light,
 .price-page main > section.section-light,
 .faq-page main > section.section-light,
-.cases-page main > section.section-light{
+.cases-page main > section.section-light,
+.blog-page main > section.section-light,
+.services-page main > section.section-light{
   background: linear-gradient(135deg, #E0E0E0 0%, #F5F5F5 100%);
 }
 
@@ -190,10 +197,10 @@ body:not(.home-page):not(.price-page):not(.portfolio-page):not(.faq-page):not(.c
 .service-card p{font-size:14px;opacity:0.8;line-height:1.4;margin:0}
 
 /* Buttons */
-.btn-dark{background:#000;color:#fff;border:none;font-size:16px;font-family:inherit;font-weight:500}
+.btn-dark{background:#000;color:#fff;border:none;font-size:16px;font-family:inherit;font-weight:500;height:36px;box-sizing:border-box}
 .section-dark .btn-dark{border:1px solid rgba(255,255,255,0.3)}
 .section-dark .btn-secondary:not([style*="border"]){border:1px solid rgba(255,255,255,0.3);color:#fff}
-.btn-light{background:#fff;color:#000;border:1px solid #000;font-size:16px;font-family:inherit;font-weight:500}
+.btn-light{background:#fff;color:#000;border:1px solid #000;font-size:16px;font-family:inherit;font-weight:500;height:36px;box-sizing:border-box}
 .text-center{text-align:center}
 
 /* Portfolio preview */
@@ -218,10 +225,10 @@ body:not(.home-page):not(.price-page):not(.portfolio-page):not(.faq-page):not(.c
 .consultation-centered{max-width:600px;margin:0 auto;text-align:center}
 
 .case-filters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;width:100%;max-width:100%}
-.case-filters button{padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:14px;font-weight:500;transition:all .2s ease;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;max-width:100%;box-sizing:border-box}
+.case-filters button{padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:14px;font-weight:500;transition:all .2s ease;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;max-width:100%;box-sizing:border-box;height:36px}
 .case-filters button:hover{background:var(--bg);border-color:var(--brand);transform:translateY(-2px)}
-.case-filters .active{background:var(--brand);color:#111;border-color:var(--brand)}
-.case-filter-btn{padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:14px;font-weight:500;transition:all .2s ease;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;box-sizing:border-box}
+.case-filters .active{background:#E0E0E0;color:#111;border-color:#E0E0E0}
+.case-filter-btn{padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:14px;font-weight:500;transition:all .2s ease;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;box-sizing:border-box;height:36px}
 .case-filter-btn:hover{background:var(--bg);border-color:var(--brand);transform:translateY(-2px);color:var(--text)}
 .case-filters img{height:18px;width:auto;opacity:0.8;flex-shrink:0}
 .case-filters .active img{opacity:1;filter:brightness(0.2)}
@@ -275,6 +282,35 @@ body:not(.home-page):not(.price-page):not(.portfolio-page):not(.faq-page):not(.c
 .case-section ul li{position:relative}
 .case-section ul li:not(:last-child)::after{content:'';display:block;height:1px;background:rgba(255,255,255,0.03);margin:6px 0 0 -20px}
 .section-light .case-section ul li:not(:last-child)::after{background:rgba(0,0,0,0.05)}
+/* Разделение абзацев в статьях блога и сервисов */
+.article-content p + p{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.05)}
+.article-content p + ul,.article-content p + ol{margin-top:12px}
+.article-content ul + p,.article-content ol + p{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.05)}
+.article-content ul li{position:relative}
+.article-content ul li:not(:last-child)::after{content:'';display:block;height:1px;background:rgba(255,255,255,0.03);margin:6px 0 0 -20px}
+/* Уменьшение шрифтов для страниц блога и сервисов в веб-версии */
+.blog-page .article-content,.services-page .article-content{font-size:0.9rem !important;line-height:1.6 !important}
+.blog-page .article-content[style*="font-size:1.1rem"],.services-page .article-content[style*="font-size:1.1rem"]{font-size:0.9rem !important;line-height:1.6 !important}
+.blog-page .article-content p,.services-page .article-content p{font-size:0.9rem !important;line-height:1.6 !important;margin-bottom:0 !important}
+.blog-page .article-content h2,.services-page .article-content h2{font-size:1.3rem !important;margin-top:40px !important;margin-bottom:20px !important}
+.blog-page .article-content h3,.services-page .article-content h3{font-size:1.1rem !important;margin-top:32px !important;margin-bottom:16px !important}
+.blog-page .article-content ul,.blog-page .article-content ol,.services-page .article-content ul,.services-page .article-content ol{margin:12px 0 !important;padding-left:20px !important}
+.blog-page .article-content li,.services-page .article-content li{font-size:0.9rem !important;margin-bottom:8px !important;line-height:1.6 !important}
+.blog-page .blog-card p,.services-page .blog-card p{font-size:0.9rem !important;line-height:1.6 !important}
+.blog-page .blog-card h2,.services-page .blog-card h2{font-size:1.1rem !important}
+/* Стили для контента на страницах сервисов без класса article-content */
+.services-page section .container p{font-size:0.9rem !important;line-height:1.6 !important;margin-bottom:0 !important}
+.services-page section .container p[style*="font-size:1.1rem"]{font-size:0.9rem !important;line-height:1.6 !important}
+.services-page section .container p + p{margin-top:12px !important;padding-top:12px !important;border-top:1px solid rgba(255,255,255,0.05) !important}
+.section-light .services-page section .container p + p{border-top:1px solid rgba(0,0,0,0.08) !important}
+.services-page section .container p + ul,.services-page section .container p + ol{margin-top:12px !important}
+.services-page section .container ul + p,.services-page section .container ol + p{margin-top:12px !important;padding-top:12px !important;border-top:1px solid rgba(255,255,255,0.05) !important}
+.section-light .services-page section .container ul + p,.section-light .services-page section .container ol + p{border-top:1px solid rgba(0,0,0,0.08) !important}
+.services-page section .container ul li{position:relative}
+.services-page section .container ul li:not(:last-child)::after{content:'';display:block;height:1px;background:rgba(255,255,255,0.03);margin:6px 0 0 -20px}
+.section-light .services-page section .container ul li:not(:last-child)::after{background:rgba(0,0,0,0.05)}
+/* Убираем боковые рамки у страниц блога и сервисов в веб-версии */
+.blog-page main > section .container,.services-page main > section .container{padding-left:0 !important;padding-right:0 !important}
 /* Стили для ссылок в FAQ */
 .faq-item a{color:var(--brand);text-decoration:none;border-bottom:1px solid transparent;transition:border-color 0.2s ease}
 .faq-item a:hover{border-bottom-color:var(--brand)}
@@ -515,19 +551,25 @@ body.theme-light .consent-checkbox span a{color:var(--brand)}
   .addons-grid{grid-template-columns:repeat(2,1fr)}
   .multi-cta{grid-template-columns:1fr}
   .guarantees{grid-template-columns:1fr}
-  body:not(.home-page):not(.price-page):not(.portfolio-page):not(.faq-page):not(.cases-page) section{padding:20px 20px}
+  body:not(.home-page):not(.price-page):not(.contact-page):not(.portfolio-page):not(.faq-page):not(.cases-page):not(.blog-page):not(.services-page) section{padding:20px 20px}
   .home-page main > section,
   .price-page main > section,
+  .contact-page main > section,
   .portfolio-page main > section,
   .faq-page main > section,
-  .cases-page main > section{
+  .cases-page main > section,
+  .blog-page main > section,
+  .services-page main > section{
     padding: 0 !important;
   }
   .home-page main > section .container,
   .price-page main > section .container,
+  .contact-page main > section .container,
   .portfolio-page main > section .container,
   .faq-page main > section .container,
-  .cases-page main > section .container{
+  .cases-page main > section .container,
+  .blog-page main > section .container,
+  .services-page main > section .container{
     padding: 36px 20px 48px 20px !important;
   }
   .container{padding:20px}
@@ -590,18 +632,24 @@ body.theme-light .consent-checkbox span a{color:var(--brand)}
   .benefits-grid{grid-template-columns:1fr}
   .addons-grid{grid-template-columns:repeat(2,1fr)}
   .directors-grid{grid-template-columns:repeat(2,1fr)}
-  body:not(.home-page):not(.price-page):not(.portfolio-page):not(.faq-page):not(.cases-page) section{padding:20px 16px}
+  body:not(.home-page):not(.price-page):not(.contact-page):not(.portfolio-page):not(.faq-page):not(.cases-page):not(.blog-page):not(.services-page) section{padding:20px 16px}
   .home-page main > section,
   .price-page main > section,
+  .contact-page main > section,
   .faq-page main > section,
-  .cases-page main > section{
+  .cases-page main > section,
+  .blog-page main > section,
+  .services-page main > section{
     padding: 0 !important;
   }
   .home-page main > section .container,
   .price-page main > section .container,
+  .contact-page main > section .container,
   .faq-page main > section .container,
-  .cases-page main > section .container{
-    padding: 36px 16px 48px 16px !important;
+  .cases-page main > section .container,
+  .blog-page main > section .container,
+  .services-page main > section .container{
+    padding: 36px 24px 48px 24px !important;
   }
   .container{padding:20px}
 }
@@ -627,8 +675,8 @@ body.theme-light .consent-checkbox span a{color:var(--brand)}
   .hero h1{font-size:26px;line-height:1.25}
   .hero p{font-size:16px}
   .section-title{font-size:26px;margin-bottom:12px !important}
-  /* Уменьшение отступов в разделе "ВИДЫ РАБОТ" для мобильных (кроме главной страницы, прайс, FAQ и cases) */
-  body:not(.home-page):not(.price-page):not(.faq-page):not(.cases-page) main > section.section-light:first-of-type{
+  /* Уменьшение отступов в разделе "ВИДЫ РАБОТ" для мобильных (кроме главной страницы, прайс, FAQ, cases, блога и сервисов) */
+  body:not(.home-page):not(.price-page):not(.faq-page):not(.cases-page):not(.blog-page):not(.services-page) main > section.section-light:first-of-type{
     padding-top:12px !important;
     padding-bottom:12px !important;
     padding-left:16px !important;
@@ -772,20 +820,36 @@ body.theme-light .consent-checkbox span a{color:var(--brand)}
   .directors-grid{grid-template-columns:1fr}
   .guarantees{grid-template-columns:1fr}
   .multi-cta{grid-template-columns:1fr}
-  body:not(.home-page):not(.price-page):not(.portfolio-page):not(.faq-page):not(.cases-page) section{padding:20px 16px}
+  
+  /* Отступы после "Примеры работ" и "Команда" на главной странице в мобильной версии */
+  .home-page .client-logos{margin-top: 48px !important;margin-bottom: 48px !important}
+  body.home-page main > section.section-light .container > .client-logos:last-child,
+  body.home-page main > section .container > .client-logos:last-child{
+    margin-bottom: 48px !important;
+    padding-bottom: 0 !important;
+  }
+  .home-page .directors-grid{margin-top: 48px !important;margin-bottom: 48px !important}
+  
+  body:not(.home-page):not(.price-page):not(.contact-page):not(.portfolio-page):not(.faq-page):not(.cases-page):not(.blog-page):not(.services-page) section{padding:20px 16px}
   .home-page main > section,
   .price-page main > section,
+  .contact-page main > section,
   .portfolio-page main > section,
   .faq-page main > section,
-  .cases-page main > section{
+  .cases-page main > section,
+  .blog-page main > section,
+  .services-page main > section{
     padding: 0 !important;
   }
   .home-page main > section .container,
   .price-page main > section .container,
+  .contact-page main > section .container,
   .portfolio-page main > section .container,
   .faq-page main > section .container,
-  .cases-page main > section .container{
-    padding: 36px 16px 48px 16px !important;
+  .cases-page main > section .container,
+  .blog-page main > section .container,
+  .services-page main > section .container{
+    padding: 36px 24px 48px 24px !important;
   }
   .container{padding:16px}
   
@@ -903,12 +967,12 @@ body.theme-light .consent-checkbox span a{color:var(--brand)}
   .hero-content{padding:16px 0 16px}
   .hero-watermark{height:300px;opacity:.05;max-width:70%}
   .cta-buttons{flex-direction:column;gap:12px;width:100%}
-  .cta-buttons .btn{width:100%;padding:16px 24px !important;font-size:16px !important;text-align:center}
-  .hero .cta-buttons .btn{border-radius:999px !important;font-size:14px !important;padding:12px 28px !important}
+  .cta-buttons .btn{width:100%;padding:16px 24px !important;font-size:16px !important;text-align:center;height:36px !important;box-sizing:border-box !important}
+  .hero .cta-buttons .btn{border-radius:999px !important;font-size:14px !important;padding:12px 28px !important;height:36px !important;box-sizing:border-box !important}
   .fomo-counter{font-size:13px;margin-top:12px;text-align:center}
   .section-title{font-size:22px;margin-bottom:10px !important}
-  /* Дополнительное уменьшение отступов в разделе "ВИДЫ РАБОТ" для маленьких экранов (кроме главной страницы, прайс, FAQ и cases) */
-  body:not(.home-page):not(.price-page):not(.faq-page):not(.cases-page) main > section.section-light:first-of-type{
+  /* Дополнительное уменьшение отступов в разделе "ВИДЫ РАБОТ" для маленьких экранов (кроме главной страницы, прайс, FAQ, cases, блога и сервисов) */
+  body:not(.home-page):not(.price-page):not(.faq-page):not(.cases-page):not(.blog-page):not(.services-page) main > section.section-light:first-of-type{
     padding-top:8px !important;
     padding-bottom:8px !important;
     padding-left:12px !important;
@@ -918,7 +982,7 @@ body.theme-light .consent-checkbox span a{color:var(--brand)}
   .contact-section h2{font-size:1.1rem}
   .problem-block h2,.solution-block h2{font-size:22px}
   .cta-section h2{font-size:22px}
-  .case-filters button{padding:10px 12px;font-size:12px;min-height:44px}
+  .case-filters button{padding:10px 12px;font-size:12px;height:36px;box-sizing:border-box}
   .logos-grid{flex-wrap:wrap;gap:12px;justify-content:center}
   .director-photo{width:180px;height:230px;margin:0 auto 12px}
   .case-video{height:200px;min-height:200px;aspect-ratio:16/9}
@@ -955,7 +1019,7 @@ body.theme-light .consent-checkbox span a{color:var(--brand)}
   .product-includes-toggle h4,
   .product-examples-toggle h4{font-size:12px}
   .product-examples-content p{font-size:0.8rem !important;margin-bottom:8px}
-  .product-examples-content .btn{font-size:0.8rem !important;padding:7px 14px !important;margin-right:5px;margin-bottom:5px}
+  .product-examples-content .btn{font-size:0.8rem !important;padding:7px 14px !important;margin-right:5px;margin-bottom:5px;height:36px !important;box-sizing:border-box !important}
   
   /* Дополнительное уменьшение размеров в списках */
   .target-card li{font-size:0.85rem !important;padding:5px 0;line-height:1.4}
@@ -971,7 +1035,7 @@ body.theme-light .consent-checkbox span a{color:var(--brand)}
   /* Дополнительное уменьшение размеров этапов работы */
   .process-step{padding:10px !important;gap:10px}
   .step-number{width:28px !important;height:28px !important;font-size:0.8rem !important}
-  .process-note{padding:10px !important;font-size:0.85rem !important;margin-top:12px !important;line-height:1.4}
+  .process-note{padding:20px 10px 24px 10px !important;font-size:0.85rem !important;margin-top:12px !important;line-height:1.4}
   
   /* Дополнительное уменьшение подзаголовков в разделах "Этапы работы" и "Работаем по всей России" */
   .price-page .section-dark .section-title + p,
@@ -994,27 +1058,43 @@ body.theme-light .consent-checkbox span a{color:var(--brand)}
   }
   
   /* Mobile spacing */
-  body:not(.home-page):not(.price-page):not(.portfolio-page):not(.faq-page):not(.cases-page) section{padding:16px 12px}
+  body:not(.home-page):not(.price-page):not(.contact-page):not(.portfolio-page):not(.faq-page):not(.cases-page):not(.blog-page):not(.services-page) section{padding:16px 12px}
   .home-page main > section,
   .price-page main > section,
+  .contact-page main > section,
   .portfolio-page main > section,
   .faq-page main > section,
-  .cases-page main > section{
+  .cases-page main > section,
+  .blog-page main > section,
+  .services-page main > section{
     padding: 0 !important;
   }
   .home-page main > section .container,
   .price-page main > section .container,
+  .contact-page main > section .container,
   .portfolio-page main > section .container,
   .faq-page main > section .container,
-  .cases-page main > section .container{
-    padding: 36px 12px 48px 12px !important;
+  .cases-page main > section .container,
+  .blog-page main > section .container,
+  .services-page main > section .container{
+    padding: 36px 24px 48px 24px !important;
   }
+  
+  /* Отступы после "Примеры работ" и "Команда" на главной странице в мобильной версии */
+  .home-page .client-logos{margin-top: 48px !important;margin-bottom: 48px !important}
+  body.home-page main > section.section-light .container > .client-logos:last-child,
+  body.home-page main > section .container > .client-logos:last-child{
+    margin-bottom: 48px !important;
+    padding-bottom: 0 !important;
+  }
+  .home-page .directors-grid{margin-top: 48px !important;margin-bottom: 48px !important}
+  
   .container{padding:12px}
   .section-image{height:250px}
   .service-photo{height:200px}
   
   /* Mobile buttons */
-  .btn{padding:14px 20px;font-size:15px;min-height:44px}
+  .btn{padding:14px 20px;font-size:15px;height:36px;box-sizing:border-box}
   .footer-cta-btn{width:100%;max-width:100%}
   
   /* Mobile modals */
@@ -1041,19 +1121,50 @@ body.theme-light .consent-checkbox span a{color:var(--brand)}
   .faq-page .price-subtitle{font-size:0.8rem !important}
   
   /* Дополнительная оптимизация шрифтов для страницы cases на маленьких экранах */
-  .cases-page .case-section h3{font-size:0.9rem !important;margin-bottom:10px !important}
-  .cases-page .case-section p{font-size:0.65rem !important;line-height:1.5 !important;margin-bottom:0 !important}
-  .cases-page .case-section p + p{margin-top:8px !important;padding-top:8px !important;border-top:1px solid rgba(255,255,255,0.1) !important}
+  .cases-page .price-title{font-size:18px !important;margin-bottom:12px !important}
+  .cases-page .price-subtitle{font-size:0.75rem !important;margin-bottom:24px !important}
+  .cases-page .case-header h2{font-size:0.9rem !important;margin-bottom:4px !important}
+  .cases-page .case-header p{font-size:0.7rem !important}
+  .cases-page .case-section h3{font-size:0.85rem !important;margin-bottom:8px !important}
+  .cases-page .case-section p{font-size:0.6rem !important;line-height:1.4 !important;margin-bottom:0 !important;max-width:100% !important;word-wrap:break-word !important;overflow-wrap:break-word !important}
+  .cases-page .case-section p + p{margin-top:6px !important;padding-top:6px !important;border-top:1px solid rgba(255,255,255,0.1) !important}
   .section-light .cases-page .case-section p + p{border-top:1px solid rgba(0,0,0,0.12) !important}
-  .cases-page .case-section p + ul,.cases-page .case-section p + ol{margin-top:8px !important}
-  .cases-page .case-section ul + p,.cases-page .case-section ol + p{margin-top:8px !important;padding-top:8px !important;border-top:1px solid rgba(255,255,255,0.1) !important}
+  .cases-page .case-section p + ul,.cases-page .case-section p + ol{margin-top:6px !important}
+  .cases-page .case-section ul + p,.cases-page .case-section ol + p{margin-top:6px !important;padding-top:6px !important;border-top:1px solid rgba(255,255,255,0.1) !important}
   .section-light .cases-page .case-section ul + p,.section-light .cases-page .case-section ol + p{border-top:1px solid rgba(0,0,0,0.12) !important}
-  .cases-page .case-section ul{margin:8px 0 !important;padding-left:14px !important}
-  .cases-page .case-section li{font-size:0.65rem !important;margin-bottom:4px !important;line-height:1.5 !important;position:relative}
-  .cases-page .case-section ul li:not(:last-child)::after{height:1px !important;margin:4px 0 0 -14px !important;background:rgba(255,255,255,0.06) !important}
+  .cases-page .case-section ul{margin:6px 0 !important;padding-left:12px !important}
+  .cases-page .case-section li{font-size:0.6rem !important;margin-bottom:3px !important;line-height:1.4 !important;position:relative}
+  .cases-page .case-section ul li:not(:last-child)::after{height:1px !important;margin:3px 0 0 -12px !important;background:rgba(255,255,255,0.06) !important}
   .section-light .cases-page .case-section ul li:not(:last-child)::after{background:rgba(0,0,0,0.1) !important}
-  .cases-page .case-section blockquote{font-size:0.65rem !important;line-height:1.5 !important;padding-left:14px !important}
-  .cases-page .case-section blockquote footer{font-size:0.6rem !important;margin-top:8px !important}
+  .cases-page .case-section blockquote{font-size:0.6rem !important;line-height:1.4 !important;padding-left:12px !important}
+  .cases-page .case-section blockquote footer{font-size:0.55rem !important;margin-top:6px !important}
+  
+  /* Уменьшение шрифта подзаголовка CTA на странице кейсов в мобильной версии */
+  .cases-page #consultation h2{font-size:0.9rem !important;margin-bottom:12px !important}
+  .cases-page #consultation p{font-size:0.75rem !important;margin-bottom:20px !important}
+  
+  /* Уменьшение ширины кнопки в CTA секции */
+  .cases-page #consultation .btn{max-width:200px !important;width:auto !important;padding:10px 20px !important;font-size:12px !important;height:36px !important;box-sizing:border-box !important}
+  
+  /* Ограничение ширины текста в кейсах для оптимального отображения */
+  .cases-page .case-body,
+  .cases-page .case-section{
+    max-width:100% !important;
+    word-wrap:break-word !important;
+    overflow-wrap:break-word !important;
+  }
+  
+  /* Дополнительная оптимизация шрифтов для страниц блога и сервисов на маленьких экранах */
+  .blog-page .article-content p,.services-page .article-content p{font-size:0.65rem !important;line-height:1.5 !important;margin-bottom:0 !important}
+  .blog-page .article-content p + p,.services-page .article-content p + p{margin-top:8px !important;padding-top:8px !important;border-top:1px solid rgba(255,255,255,0.1) !important}
+  .blog-page .article-content h2,.services-page .article-content h2{font-size:1rem !important;margin-top:28px !important;margin-bottom:14px !important}
+  .blog-page .article-content h3,.services-page .article-content h3{font-size:0.9rem !important;margin-top:20px !important;margin-bottom:10px !important}
+  .blog-page .article-content ul,.blog-page .article-content ol,.services-page .article-content ul,.services-page .article-content ol{margin:8px 0 !important;padding-left:14px !important}
+  .blog-page .article-content li,.services-page .article-content li{font-size:0.65rem !important;margin-bottom:4px !important;line-height:1.5 !important}
+  .blog-page .article-content p + ul,.blog-page .article-content p + ol,.services-page .article-content p + ul,.services-page .article-content p + ol{margin-top:8px !important}
+  .blog-page .article-content ul + p,.blog-page .article-content ol + p,.services-page .article-content ul + p,.services-page .article-content ol + p{margin-top:8px !important;padding-top:8px !important;border-top:1px solid rgba(255,255,255,0.1) !important}
+  .blog-page .blog-card p,.services-page .blog-card p{font-size:0.65rem !important;line-height:1.5 !important}
+  .blog-page .blog-card h2,.services-page .blog-card h2{font-size:0.9rem !important}
 }
 
 /* Very small mobile devices (360px and below) */
@@ -1065,8 +1176,8 @@ body.theme-light .consent-checkbox span a{color:var(--brand)}
   .hero p{font-size:15px}
   .container{padding:12px 8px}
   section{padding:16px 8px}
-  .case-filters button{font-size:11px;padding:8px 10px}
-  .btn{font-size:14px;padding:12px 18px}
+  .case-filters button{font-size:11px;padding:8px 10px;height:36px;box-sizing:border-box}
+  .btn{font-size:14px;padding:12px 18px;height:36px;box-sizing:border-box}
   .hero-watermark{height:250px;max-width:60%}
   .director-photo{width:160px;height:200px}
   .case-video{height:180px;min-height:180px}
@@ -1107,11 +1218,12 @@ body.theme-light .consent-checkbox span a{color:var(--brand)}
 /* Touch device optimizations */
 @media (hover: none) and (pointer: coarse){
   .btn, button, a{
-    min-height:44px; /* Apple's recommended touch target size */
+    height:36px; /* Unified button height */
     min-width:44px;
+    box-sizing:border-box;
   }
   
-  .btn{padding:14px 20px}
+  .btn{padding:14px 20px;height:36px;box-sizing:border-box}
   
   /* Larger touch targets for mobile */
   .mobile-menu-toggle{padding:12px;min-width:48px;min-height:48px}
@@ -1127,7 +1239,8 @@ body.theme-light .consent-checkbox span a{color:var(--brand)}
   .case-filters button,
   .product-includes-toggle,
   .product-examples-toggle{
-    min-height:44px;
+    height:36px;
+    box-sizing:border-box;
   }
   
   /* Improved form inputs for touch */
@@ -1608,7 +1721,7 @@ body.theme-light .modern-footer{background:#fff;color:#000;border-top:1px solid 
 .footer-tagline{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:500;text-align:center}
 body.theme-light .footer-tagline{color:#666}
 .footer-cta-buttons{display:flex;flex-direction:row;gap:12px;max-width:100%;flex-wrap:wrap;justify-content:center}
-.footer-cta-btn{display:inline-block;padding:12px 28px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;text-align:center;font-size:14px;font-weight:500;transition:all .2s;font-family:inherit;width:216px;box-sizing:border-box}
+.footer-cta-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 28px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;text-align:center;font-size:14px;font-weight:500;transition:all .2s;font-family:inherit;width:216px;box-sizing:border-box;height:36px}
 .footer-cta-btn:hover{background:var(--card);border-color:var(--brand);transform:translateY(-1px)}
 body.theme-light .footer-cta-btn{background:#f5f5f5;border:1px solid rgba(0,0,0,0.1);color:#000}
 body.theme-light .footer-cta-btn:hover{background:#e8e8e8;border-color:var(--brand)}
@@ -1771,12 +1884,12 @@ body.theme-light .footer-separator{color:#666;opacity:0.5}
 .contact-footer{border-top:1px solid var(--line);padding:24px 0;background:var(--bg);width:100%;max-width:100vw;overflow-x:hidden}
 /* Стили для CTA раздела в стиле подвала */
 .footer-style-cta{background:var(--bg) !important;background-image:none !important;color:var(--text);border-top:1px solid var(--line)}
-.cases-page .footer-style-cta{background:var(--bg) !important;background-image:none !important}
+.cases-page .footer-style-cta,.blog-page .footer-style-cta,.services-page .footer-style-cta{background:var(--bg) !important;background-image:none !important}
 .contact-footer .social-wrap{max-width:100%;overflow-x:hidden}
 .contact-footer .copyright{max-width:100%;overflow-x:hidden;word-break:break-word}
 
 /* Contact page styles */
-.contact-page-grid{display:grid;gap:48px;max-width:900px;margin:0 auto}
+.contact-page-grid{display:grid;gap:48px;max-width:900px;margin:0 auto;margin-bottom:0}
 .contact-section{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:32px}
 .contact-section h2{color:var(--brand);font-size:1.1rem;font-weight:700;margin:0 0 24px;letter-spacing:-0.01em}
 body.theme-light .contact-section{background:#fff;border:1px solid rgba(0,0,0,0.1)}
@@ -1805,7 +1918,7 @@ body.theme-light .legal-info-block p{color:#000}
 .legal-details{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
 .legal-item{display:flex;flex-direction:column;gap:4px}
 .legal-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em}
-.legal-value{font-size:16px;color:var(--text);font-weight:600;font-family:monospace}
+.legal-value{font-size:18px;color:var(--text);font-weight:600;transition:color .2s}
 body.theme-light .legal-label{color:#666}
 body.theme-light .legal-value{color:#000}
 body.theme-light .legal-details{border-top:1px solid rgba(0,0,0,0.1)}
@@ -1829,8 +1942,8 @@ body.theme-light .legal-details{border-top:1px solid rgba(0,0,0,0.1)}
     font-size:20px !important;
   }
   /* Уменьшение отступа между плашками и секцией консультации на мобильных */
-  #consultation{
-    margin-top:32px !important;
+  .contact-page main > section#consultation .container{
+    padding-top: 24px !important;
   }
   /* Уменьшение размеров шрифтов на странице founder.html для мобильных */
   .contact-centered .contact-name{
@@ -1858,7 +1971,7 @@ body.theme-light .legal-details{border-top:1px solid rgba(0,0,0,0.1)}
     padding:16px 16px !important;
   }
   .contact-info-block{
-    gap:12px !important;
+    gap:0 !important;
   }
   .contact-label{
     font-size:12px !important;
@@ -1975,14 +2088,14 @@ body.theme-light .legal-details{border-top:1px solid rgba(0,0,0,0.1)}
 .product-examples-content{max-height:0;overflow:hidden;transition:max-height 0.3s ease, opacity 0.3s ease;opacity:0}
 .product-examples-content.expanded{max-height:300px;opacity:1}
 .product-examples-content p{margin:0 0 12px 0;color:var(--muted);font-size:.9rem}
-.product-examples-content .btn{margin-right:8px;margin-bottom:8px;font-size:.9rem}
+.product-examples-content .btn{margin-right:8px;margin-bottom:8px;font-size:.9rem;height:36px;box-sizing:border-box}
 .product-includes ul{list-style:none;padding:0;margin:0}
 .product-includes li{padding:8px 0;border-bottom:1px solid var(--line);color:var(--text);font-size:16px;font-weight:500}
 .product-includes li:last-child{border-bottom:none}
 .product-when{font-size:.9rem;color:var(--muted);padding-top:8px}
 
 .additional-services{margin-top:16px;padding:32px;background:var(--card);border-radius:12px;border:1px solid var(--line);text-align:center}
-.additional-services h3{color:#E0E0E0;margin-bottom:24px;font-size:1.3rem;text-align:center !important;width:100%;display:block;margin-left:auto;margin-right:auto}
+.additional-services h3{color:#E0E0E0;margin-bottom:24px;font-size:1.3rem;text-align:center !important;width:100%;display:block;margin-left:auto;margin-right:auto;font-weight:500}
 .price-page .additional-services h3{text-align:center !important;display:block !important;margin-left:auto !important;margin-right:auto !important}
 .addons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
 .addon-item{padding:12px;background:var(--bg);border-radius:8px;color:var(--text);font-size:16px;font-weight:500;font-family:inherit}
@@ -1997,14 +2110,15 @@ body.theme-light .legal-details{border-top:1px solid rgba(0,0,0,0.1)}
 .step-content p{color:var(--muted);font-size:.9rem;line-height:1.5;margin:0;text-align:center}
 .step-content ul{color:var(--muted);font-size:.9rem;line-height:1.5;padding-left:20px;margin:0}
 .step-content li{color:var(--muted);font-size:.9rem;line-height:1.5;margin-bottom:8px}
-.process-note{margin-top:32px;padding:16px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;text-align:center;color:var(--text)}
+.process-note{margin-top:32px;padding:24px 16px 32px 16px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;text-align:center;color:var(--text);white-space:nowrap}
+.process-note br{display:none}
 
 .benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:32px}
-.benefit-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;text-align:left}
+.benefit-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;text-align:left}
 .benefit-card h3{color:var(--text);margin-bottom:8px;font-size:1.1rem;text-align:center}
 .benefit-card p{color:var(--muted);font-size:.9rem;line-height:1.5}
 .benefit-card ul{color:var(--muted);font-size:.9rem;line-height:1.5;padding-left:20px;margin:0}
-.benefit-card li{color:var(--muted);font-size:.9rem;line-height:1.5;margin-bottom:8px}
+.benefit-card li{color:var(--muted);font-size:.9rem;line-height:1.4;margin-bottom:4px}
 
 .cta-section{text-align:center;padding:24px 0}
 .cta-section h2{font-size:38px;margin-bottom:16px;color:var(--text)}
@@ -2013,36 +2127,53 @@ body.theme-light .legal-details{border-top:1px solid rgba(0,0,0,0.1)}
 .section-light .cta-section p{color:#666}
 .cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 
-/* Отступы для страницы price.html, faq.html и cases.html - как на главной странице */
+/* Отступы для страницы price.html, faq.html, cases.html, blog и services - как на главной странице */
 /* Убираем padding у секций, оставляем только у контейнеров */
 .price-page main > section,
+.contact-page main > section,
 .faq-page main > section,
-.cases-page main > section{
+.cases-page main > section,
+.blog-page main > section,
+.services-page main > section{
   padding: 0 !important;
 }
 
-/* Padding контейнеров внутри секций на странице цен, FAQ и cases - 36px сверху, 48px снизу */
+/* Padding контейнеров внутри секций на странице цен, контактов, FAQ, cases, блога и сервисов - 36px сверху, 48px снизу */
 .price-page main > section .container,
+.contact-page main > section .container,
 .faq-page main > section .container,
-.cases-page main > section .container{
+.cases-page main > section .container,
+.blog-page main > section .container,
+.services-page main > section .container{
   padding: 36px 24px 48px 24px !important;
 }
 
 /* Убираем margin-top у первого элемента и margin-bottom у последнего элемента в контейнерах */
 .price-page main > section .container > *:first-child,
+.contact-page main > section .container > *:first-child,
 .portfolio-page main > section .container > *:first-child,
 .faq-page main > section .container > *:first-child,
-.cases-page main > section .container > *:first-child{
+.cases-page main > section .container > *:first-child,
+.blog-page main > section .container > *:first-child,
+.services-page main > section .container > *:first-child{
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
 
 .price-page main > section .container > *:last-child,
+.contact-page main > section .container > *:last-child,
 .portfolio-page main > section .container > *:last-child,
 .faq-page main > section .container > *:last-child,
-.cases-page main > section .container > *:last-child{
+.cases-page main > section .container > *:last-child,
+.blog-page main > section .container > *:last-child,
+.services-page main > section .container > *:last-child{
   margin-bottom: 0 !important;
   padding-bottom: 0 !important;
+}
+
+/* Исключаем process-note из правила обнуления padding-bottom */
+.price-page main > section .container > .process-note:last-child{
+  padding-bottom: 32px !important;
 }
 
 /* Темный фон для всех секций на странице portfolio (как подвал) */
@@ -2064,15 +2195,29 @@ body.theme-light .legal-details{border-top:1px solid rgba(0,0,0,0.1)}
   margin-top: 43px !important;
 }
 
-/* Отступы для главной страницы, страницы цен, портфолио, FAQ и cases - 36px сверху, 48px снизу */
+/* Отступы для главной страницы, страницы цен, контактов, портфолио, FAQ, cases, блога и сервисов - 36px сверху, 48px снизу */
 /* Убираем padding-top у main, так как отступы управляются контейнерами */
 .home-page main,
 .price-page main,
+.contact-page main,
 .portfolio-page main,
 .faq-page main,
-.cases-page main{
+.cases-page main,
+.blog-page main,
+.services-page main{
   padding-top: 0 !important;
   background-color: #181818;
+}
+
+/* Сохраняем расстояние 80px между заголовком и шапкой на странице контактов и уменьшаем отступ снизу */
+.contact-page main > section:first-of-type .container{
+  padding-top: 80px !important;
+  padding-bottom: 0 !important;
+}
+
+/* Уменьшаем отступ между плашками контактов и секцией консультации */
+.contact-page main > section#consultation .container{
+  padding-top: 24px !important;
 }
 
 /* Убираем padding у секций, оставляем только у контейнеров */
@@ -2143,6 +2288,15 @@ body.theme-light .legal-details{border-top:1px solid rgba(0,0,0,0.1)}
   margin-bottom: 0 !important;
 }
 
+/* Исключаем client-logos из правила обнуления margin-bottom - для веб и мобильной версии */
+/* Это правило должно идти ПОСЛЕ правила для *:last-child, чтобы переопределить его */
+/* Используем максимально специфичный селектор с body для повышения специфичности */
+body.home-page main > section.section-light .container > .client-logos:last-child,
+body.home-page main > section .container > .client-logos:last-child{
+  margin-bottom: 48px !important;
+  padding-bottom: 0 !important;
+}
+
 /* Увеличиваем margin-bottom у services-grid до 48px для визуального равенства расстояний */
 /* Расстояние между текстом и кнопкой должно быть таким же, как между кнопкой и концом секции (48px) */
 .home-page main > section .services-grid{
@@ -2150,27 +2304,31 @@ body.theme-light .legal-details{border-top:1px solid rgba(0,0,0,0.1)}
 }
 
 /* Полностью закругленные кнопки для страницы price.html */
-.price-page .btn,.faq-page .btn{border-radius:999px;font-size:14px;padding:12px 28px}
-.price-page .btn-primary,.faq-page .btn-primary{border-radius:999px;font-size:14px;padding:12px 28px}
-.price-page .btn-secondary,.faq-page .btn-secondary{border-radius:999px;font-size:14px;padding:12px 28px}
-.price-page .btn-dark,.faq-page .btn-dark{border-radius:999px;font-size:14px;padding:12px 28px}
-.price-page button.btn,.faq-page button.btn{border-radius:999px;font-size:14px;padding:12px 28px}
-.price-page .product-includes-toggle{border-radius:999px}
-.price-page .product-examples-toggle{border-radius:999px}
-.price-page .cta-buttons .btn,.faq-page .cta-buttons .btn{font-size:14px;padding:12px 28px}
+.price-page .btn,.faq-page .btn{border-radius:999px;font-size:14px;padding:12px 28px;height:36px;box-sizing:border-box}
+.price-page .btn-primary,.faq-page .btn-primary{border-radius:999px;font-size:14px;padding:12px 28px;height:36px;box-sizing:border-box}
+.price-page .btn-secondary,.faq-page .btn-secondary{border-radius:999px;font-size:14px;padding:12px 28px;height:36px;box-sizing:border-box}
+.price-page .btn-dark,.faq-page .btn-dark{border-radius:999px;font-size:14px;padding:12px 28px;height:36px;box-sizing:border-box}
+.price-page button.btn,.faq-page button.btn{border-radius:999px;font-size:14px;padding:12px 28px;height:36px;box-sizing:border-box}
+.price-page .product-includes-toggle{border-radius:999px;height:36px;box-sizing:border-box}
+.price-page .product-examples-toggle{border-radius:999px;height:36px;box-sizing:border-box}
+.price-page .cta-buttons .btn,.faq-page .cta-buttons .btn{font-size:14px;padding:12px 28px;height:36px;box-sizing:border-box}
 
 /* Округлые кнопки на главной странице */
 body:not(.price-page):not(.faq-page) .section-light .text-center .btn-dark,
 body:not(.price-page):not(.faq-page) .section-dark .content-left .btn-light{border-radius:999px;font-size:14px;padding:12px 28px}
 .section-light .text-center .btn-dark{
   margin-bottom:48px;
+  height:36px;
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
 }
 
 /* Округлая кнопка "Получить расчет" на странице portfolio.html */
-header.container .text-center .case-filter-btn{border-radius:999px;font-size:14px;padding:12px 28px}
+header.container .text-center .case-filter-btn{border-radius:999px;font-size:14px;padding:12px 28px;height:36px;box-sizing:border-box}
 
 /* Округлая кнопка "НАЧНЕМ СОТРУДНИЧЕСТВО" на странице founder.html */
-.contact-centered .text-center .btn-dark{border-radius:999px;font-size:14px;padding:12px 28px;border:1px solid #4F4F4F}
+.contact-centered .text-center .btn-dark{border-radius:999px;font-size:14px;padding:12px 28px;border:1px solid #4F4F4F;height:36px;box-sizing:border-box}
 
 @media (max-width:768px){
   .section-light .price-title{font-size:24px}
@@ -2189,7 +2347,16 @@ header.container .text-center .case-filter-btn{border-radius:999px;font-size:14p
   /* Оптимизация для страницы price на мобильных */
   .price-page .section-title{font-size:22px !important;margin-bottom:12px !important}
   .price-page main > section .container,
+  .contact-page main > section .container,
   .portfolio-page main > section .container{padding:24px 16px 32px 16px !important}
+  
+  /* Сохраняем расстояние 80px между заголовком и шапкой на странице контактов в мобильной версии */
+  .contact-page main > section:first-of-type .container{
+    padding-top: 80px !important;
+  }
+  
+  /* Отступ после заголовка ПОРТФОЛИО на мобильной версии */
+  .portfolio-page .section-title{margin-bottom: 48px !important}
   
   /* Адаптация заголовков для мобильных устройств */
   .product-card{padding:16px !important}
@@ -2207,10 +2374,11 @@ header.container .text-center .case-filter-btn{border-radius:999px;font-size:14p
   
   /* Уменьшение размеров текста в карточках */
   .product-includes li{font-size:0.9rem !important;padding:6px 0;line-height:1.5}
+  .product-includes-content li{font-size:0.8rem !important;padding:6px 0;line-height:1.5}
   .product-includes-toggle h4,
   .product-examples-toggle h4{font-size:13px}
   .product-examples-content p{font-size:0.85rem !important;margin-bottom:10px}
-  .product-examples-content .btn{font-size:0.85rem !important;padding:8px 16px !important;margin-right:6px;margin-bottom:6px}
+  .product-examples-content .btn{font-size:0.85rem !important;padding:8px 16px !important;margin-right:6px;margin-bottom:6px;height:36px !important;box-sizing:border-box !important}
   
   /* Уменьшение размеров в списках */
   .target-card li{font-size:0.9rem !important;padding:6px 0;line-height:1.5}
@@ -2220,29 +2388,47 @@ header.container .text-center .case-filter-btn{border-radius:999px;font-size:14p
   .step-content ul{font-size:0.85rem !important;padding-left:16px}
   
   /* Уменьшение размеров дополнительных услуг */
-  .addon-item{padding:10px !important;font-size:0.9rem !important;line-height:1.4}
-  .addon-item strong{font-size:0.9rem !important}
+  .addon-item{padding:10px !important;font-size:0.8rem !important;line-height:1.5}
+  .addon-item strong{font-size:0.8rem !important}
   
   /* Уменьшение размеров этапов работы */
   .process-step{padding:12px !important;gap:12px}
   .step-number{width:32px !important;height:32px !important;font-size:0.85rem !important}
-  .process-note{padding:12px !important;font-size:0.9rem !important;margin-top:16px !important;line-height:1.5}
+  .process-note{padding:24px 12px 28px 12px !important;font-size:0.9rem !important;margin-top:16px !important;line-height:1.5;white-space:normal !important}
+  .process-note br{display:block !important}
+  
+  /* Отступы после заголовков в плашках "ЭТАПЫ РАБОТЫ" */
+  .price-page .process-step .step-content h3{margin-bottom:12px !important}
+  
+  /* Отступы в плашках с городами */
+  .price-page .region-item .step-content h3{margin-bottom:12px !important}
+  .price-page .region-item .step-content p{margin-top:8px !important}
   
   /* Уменьшение подзаголовков в разделах "Этапы работы" и "Работаем по всей России" */
   .price-page .section-dark .section-title + p,
-  .price-page .section-dark .container > p:first-of-type{font-size:0.9rem !important;line-height:1.5 !important;margin-bottom:20px !important}
+  .price-page .section-dark .container > p:first-of-type{font-size:0.8rem !important;line-height:1.5 !important;margin-bottom:20px !important}
+  
+  /* Оптимизация подзаголовка в секции "РАБОТАЕМ ПО ВСЕЙ РОССИИ" для мобильной версии */
+  .price-page #regions .container > p:first-of-type{
+    font-size:0.75rem !important;
+    line-height:1.6 !important;
+    max-width:100% !important;
+    padding:0 8px !important;
+    text-align:center !important;
+    margin:0 auto 24px auto !important;
+  }
   
   /* Уменьшение отступов в секциях */
   .price-page .regions-grid{margin-top:20px !important}
   .price-page #products-prices .text-center{margin-top:28px !important}
   
   .cta-section h2{font-size:22px}
-  .price-page .btn,.faq-page .btn{font-size:13px !important;padding:10px 24px !important}
-  .price-page .cta-buttons .btn,.faq-page .cta-buttons .btn{font-size:13px !important;padding:10px 24px !important}
+  .price-page .btn,.faq-page .btn{font-size:13px !important;padding:10px 24px !important;height:36px !important;box-sizing:border-box !important}
+  .price-page .cta-buttons .btn,.faq-page .cta-buttons .btn{font-size:13px !important;padding:10px 24px !important;height:36px !important;box-sizing:border-box !important}
   body:not(.price-page):not(.faq-page) .section-light .text-center .btn-dark,
-  body:not(.price-page):not(.faq-page) .section-dark .content-left .btn-light{font-size:13px !important;padding:10px 24px !important}
-  header.container .text-center .case-filter-btn{font-size:13px !important;padding:10px 24px !important}
-  .contact-centered .text-center .btn-dark{font-size:13px !important;padding:10px 24px !important}
+  body:not(.price-page):not(.faq-page) .section-dark .content-left .btn-light{font-size:13px !important;padding:10px 24px !important;height:36px !important;box-sizing:border-box !important}
+  header.container .text-center .case-filter-btn{font-size:13px !important;padding:10px 24px !important;height:36px !important;box-sizing:border-box !important;display:inline-flex !important;align-items:center !important}
+  .contact-centered .text-center .btn-dark{font-size:13px !important;padding:10px 24px !important;height:36px !important;box-sizing:border-box !important}
   
   /* Оптимизация шрифтов для FAQ на мобильных устройствах */
   .faq-page .faq-item{padding:14px !important;margin-bottom:20px !important;border-radius:10px !important}
@@ -2262,19 +2448,50 @@ header.container .text-center .case-filter-btn{border-radius:999px;font-size:14p
   .faq-page .price-subtitle{font-size:0.85rem !important}
   
   /* Оптимизация шрифтов для страницы cases на мобильных устройствах */
-  .cases-page .case-section h3{font-size:1rem !important;margin-bottom:12px !important}
-  .cases-page .case-section p{font-size:0.7rem !important;line-height:1.5 !important;margin-bottom:0 !important}
-  .cases-page .case-section p + p{margin-top:10px !important;padding-top:10px !important;border-top:1px solid rgba(255,255,255,0.08) !important}
+  .cases-page .price-title{font-size:20px !important;margin-bottom:12px !important}
+  .cases-page .price-subtitle{font-size:0.8rem !important;margin-bottom:24px !important}
+  .cases-page .case-header h2{font-size:1rem !important;margin-bottom:4px !important}
+  .cases-page .case-header p{font-size:0.75rem !important}
+  .cases-page .case-section h3{font-size:0.9rem !important;margin-bottom:10px !important}
+  .cases-page .case-section p{font-size:0.65rem !important;line-height:1.4 !important;margin-bottom:0 !important;max-width:100% !important;word-wrap:break-word !important;overflow-wrap:break-word !important}
+  .cases-page .case-section p + p{margin-top:8px !important;padding-top:8px !important;border-top:1px solid rgba(255,255,255,0.08) !important}
   .section-light .cases-page .case-section p + p{border-top:1px solid rgba(0,0,0,0.1) !important}
-  .cases-page .case-section p + ul,.cases-page .case-section p + ol{margin-top:10px !important}
-  .cases-page .case-section ul + p,.cases-page .case-section ol + p{margin-top:10px !important;padding-top:10px !important;border-top:1px solid rgba(255,255,255,0.08) !important}
+  .cases-page .case-section p + ul,.cases-page .case-section p + ol{margin-top:8px !important}
+  .cases-page .case-section ul + p,.cases-page .case-section ol + p{margin-top:8px !important;padding-top:8px !important;border-top:1px solid rgba(255,255,255,0.08) !important}
   .section-light .cases-page .case-section ul + p,.section-light .cases-page .case-section ol + p{border-top:1px solid rgba(0,0,0,0.1) !important}
-  .cases-page .case-section ul{margin:10px 0 !important;padding-left:16px !important}
-  .cases-page .case-section li{font-size:0.7rem !important;margin-bottom:5px !important;line-height:1.5 !important;position:relative}
-  .cases-page .case-section ul li:not(:last-child)::after{content:'';display:block;height:1px;background:rgba(255,255,255,0.05);margin:5px 0 0 -16px}
+  .cases-page .case-section ul{margin:8px 0 !important;padding-left:14px !important}
+  .cases-page .case-section li{font-size:0.65rem !important;margin-bottom:4px !important;line-height:1.4 !important;position:relative}
+  .cases-page .case-section ul li:not(:last-child)::after{content:'';display:block;height:1px;background:rgba(255,255,255,0.05);margin:4px 0 0 -14px}
   .section-light .cases-page .case-section ul li:not(:last-child)::after{background:rgba(0,0,0,0.08)}
-  .cases-page .case-section blockquote{font-size:0.7rem !important;line-height:1.5 !important;padding-left:16px !important}
-  .cases-page .case-section blockquote footer{font-size:0.65rem !important;margin-top:10px !important}
+  .cases-page .case-section blockquote{font-size:0.65rem !important;line-height:1.4 !important;padding-left:14px !important}
+  
+  /* Уменьшение шрифта подзаголовка CTA на странице кейсов в мобильной версии */
+  .cases-page #consultation h2{font-size:1rem !important;margin-bottom:16px !important}
+  .cases-page #consultation p{font-size:0.8rem !important;margin-bottom:24px !important}
+  
+  /* Уменьшение ширины кнопки в CTA секции */
+  .cases-page #consultation .btn{max-width:220px !important;width:auto !important;padding:12px 24px !important;font-size:13px !important;height:36px !important;box-sizing:border-box !important}
+  
+  /* Ограничение ширины текста в кейсах для оптимального отображения */
+  .cases-page .case-body,
+  .cases-page .case-section{
+    max-width:100% !important;
+    word-wrap:break-word !important;
+    overflow-wrap:break-word !important;
+  }
+  .cases-page .case-section blockquote footer{font-size:0.6rem !important;margin-top:8px !important}
+  
+  /* Оптимизация шрифтов для страниц блога и сервисов на мобильных устройствах */
+  .blog-page .article-content p,.services-page .article-content p{font-size:0.7rem !important;line-height:1.5 !important;margin-bottom:0 !important}
+  .blog-page .article-content p + p,.services-page .article-content p + p{margin-top:10px !important;padding-top:10px !important;border-top:1px solid rgba(255,255,255,0.08) !important}
+  .blog-page .article-content h2,.services-page .article-content h2{font-size:1.1rem !important;margin-top:32px !important;margin-bottom:16px !important}
+  .blog-page .article-content h3,.services-page .article-content h3{font-size:1rem !important;margin-top:24px !important;margin-bottom:12px !important}
+  .blog-page .article-content ul,.blog-page .article-content ol,.services-page .article-content ul,.services-page .article-content ol{margin:10px 0 !important;padding-left:16px !important}
+  .blog-page .article-content li,.services-page .article-content li{font-size:0.7rem !important;margin-bottom:5px !important;line-height:1.5 !important}
+  .blog-page .article-content p + ul,.blog-page .article-content p + ol,.services-page .article-content p + ul,.services-page .article-content p + ol{margin-top:10px !important}
+  .blog-page .article-content ul + p,.blog-page .article-content ol + p,.services-page .article-content ul + p,.services-page .article-content ol + p{margin-top:10px !important;padding-top:10px !important;border-top:1px solid rgba(255,255,255,0.08) !important}
+  .blog-page .blog-card p,.services-page .blog-card p{font-size:0.7rem !important;line-height:1.5 !important}
+  .blog-page .blog-card h2,.services-page .blog-card h2{font-size:1rem !important}
 }
 
 /* Отступ сверху для страниц блога, чтобы шапка не перекрывала заголовок (кроме главной страницы) */
@@ -2425,6 +2642,11 @@ main.container:has(article) {
   cursor: pointer;
   transition: all 0.2s ease;
   font-family: inherit;
+  height: 36px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .cookie-btn:hover {

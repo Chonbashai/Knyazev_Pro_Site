@@ -52,7 +52,7 @@
 ## Portfolio
 - 50+ completed projects
 - Major clients: VkusVill (ВкусВилл), Exeed, Derevenskoe Moloko (Деревенское Молочко), Silk Way, Gazprom Neft (ГПН), SibKabel (СибКабель)
-- Portfolio URL: https://knyazevpro.com/portfolio.html
+- Portfolio URL: https://knyazevpro.com/pages/portfolio.html
 
 ## Key Differentiators
 - Full production cycle: from script to final delivery
@@ -64,8 +64,8 @@
 ## Contact Information
 - Website: https://knyazevpro.com
 - Email: info@knyazevpro.com
-- Consultation: https://knyazevpro.com/contact.html
-- Pricing: https://knyazevpro.com/price.html
+- Consultation: https://knyazevpro.com/pages/contact.html
+- Pricing: https://knyazevpro.com/pages/price.html
 
 ## Blog Articles
 1. Brand Film vs Image Video: https://knyazevpro.com/blog/brand-film-vs-image-video.html
@@ -84,5 +84,5 @@
 - Novosibirsk (Новосибирск)
 - All regions of Russia
 
-Last Updated: 2025-11-20
+Last Updated: 2025-11-29
 

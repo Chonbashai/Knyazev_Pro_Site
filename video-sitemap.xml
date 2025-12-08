@@ -4,7 +4,7 @@
   
   <!-- ДЕРЕВЕНСКОЕ МОЛОЧКО -->
   <url>
-    <loc>https://knyazevpro.com/portfolio.html</loc>
+    <loc>https://knyazevpro.com/pages/portfolio.html</loc>
     <video:video>
       <video:thumbnail_loc>https://knyazevpro.com/assets/img/clients/derevenskoe moloko.png</video:thumbnail_loc>
       <video:title>Деревенское Молочко - Бренд-фильм о производстве</video:title>
@@ -22,7 +22,7 @@
 
   <!-- EWA PRODUCT -->
   <url>
-    <loc>https://knyazevpro.com/portfolio.html</loc>
+    <loc>https://knyazevpro.com/pages/portfolio.html</loc>
     <video:video>
       <video:thumbnail_loc>https://knyazevpro.com/assets/img/clients/GPN.png</video:thumbnail_loc>
       <video:title>EWA Product - Производство БАДов</video:title>
@@ -40,7 +40,7 @@
 
   <!-- ВКУСВИЛЛ -->
   <url>
-    <loc>https://knyazevpro.com/portfolio.html</loc>
+    <loc>https://knyazevpro.com/pages/portfolio.html</loc>
     <video:video>
       <video:thumbnail_loc>https://knyazevpro.com/assets/img/clients/vkusvill.png</video:thumbnail_loc>
       <video:title>ВкусВилл - Рекламный ролик</video:title>
@@ -58,7 +58,7 @@
 
   <!-- EXEED / АВТОEVO -->
   <url>
-    <loc>https://knyazevpro.com/portfolio.html</loc>
+    <loc>https://knyazevpro.com/pages/portfolio.html</loc>
     <video:video>
       <video:thumbnail_loc>https://knyazevpro.com/assets/img/clients/exeed.png</video:thumbnail_loc>
       <video:title>EXEED / АВТОEVO - Ивент-видео презентации автомобиля</video:title>
@@ -76,7 +76,7 @@
 
   <!-- TRAVELUTION -->
   <url>
-    <loc>https://knyazevpro.com/portfolio.html</loc>
+    <loc>https://knyazevpro.com/pages/portfolio.html</loc>
     <video:video>
       <video:thumbnail_loc>https://knyazevpro.com/assets/img/clients/travelution.png</video:thumbnail_loc>
       <video:title>Travelution - Имиджевое видео</video:title>
@@ -94,7 +94,7 @@
 
   <!-- G-DRIVE АРЕНА -->
   <url>
-    <loc>https://knyazevpro.com/portfolio.html</loc>
+    <loc>https://knyazevpro.com/pages/portfolio.html</loc>
     <video:video>
       <video:thumbnail_loc>https://knyazevpro.com/assets/img/clients/G-Drive.png</video:thumbnail_loc>
       <video:title>G-Drive Arena - Ивент-видео</video:title>

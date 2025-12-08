@@ -10,7 +10,7 @@
   
   <!-- Портфолио -->
   <url>
-    <loc>https://knyazevpro.com/portfolio.html</loc>
+    <loc>https://knyazevpro.com/pages/portfolio.html</loc>
     <lastmod>2025-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -18,7 +18,7 @@
   
   <!-- Цены -->
   <url>
-    <loc>https://knyazevpro.com/price.html</loc>
+    <loc>https://knyazevpro.com/pages/price.html</loc>
     <lastmod>2025-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -26,7 +26,7 @@
   
   <!-- О директоре -->
   <url>
-    <loc>https://knyazevpro.com/founder.html</loc>
+    <loc>https://knyazevpro.com/pages/founder.html</loc>
     <lastmod>2025-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -34,7 +34,7 @@
   
   <!-- Контакты -->
   <url>
-    <loc>https://knyazevpro.com/contact.html</loc>
+    <loc>https://knyazevpro.com/pages/contact.html</loc>
     <lastmod>2025-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -92,7 +92,7 @@
   
   <!-- Кейсы -->
   <url>
-    <loc>https://knyazevpro.com/cases.html</loc>
+    <loc>https://knyazevpro.com/pages/cases.html</loc>
     <lastmod>2025-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -100,7 +100,7 @@
   
   <!-- FAQ -->
   <url>
-    <loc>https://knyazevpro.com/faq.html</loc>
+    <loc>https://knyazevpro.com/pages/faq.html</loc>
     <lastmod>2025-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -148,31 +148,31 @@
   
   <!-- Юридические страницы -->
   <url>
-    <loc>https://knyazevpro.com/terms.html</loc>
+    <loc>https://knyazevpro.com/legal/terms.html</loc>
     <lastmod>2025-11-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://knyazevpro.com/privacy.html</loc>
+    <loc>https://knyazevpro.com/legal/privacy.html</loc>
     <lastmod>2025-11-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://knyazevpro.com/consent.html</loc>
+    <loc>https://knyazevpro.com/legal/consent.html</loc>
     <lastmod>2025-11-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://knyazevpro.com/cookies.html</loc>
+    <loc>https://knyazevpro.com/legal/cookies.html</loc>
     <lastmod>2025-11-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://knyazevpro.com/legal.html</loc>
+    <loc>https://knyazevpro.com/legal/legal.html</loc>
     <lastmod>2025-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

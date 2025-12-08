@@ -352,38 +352,6 @@
     });
   });
 
-  // Countdown (FOMO) — 14 дней от сегодня, можно настроить под месяц
-  const countdownEl = document.getElementById('countdown');
-  const nextMonthEl = document.getElementById('nextMonth');
-  if(countdownEl){
-    // Определяем следующий месяц
-    const nextDate = new Date();
-    nextDate.setMonth(nextDate.getMonth() + 1);
-    const months = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
-    if(nextMonthEl){
-      const monthText = months[nextDate.getMonth()];
-      nextMonthEl.textContent = window.formatRuTypography ? window.formatRuTypography(monthText) : monthText;
-    }
-    
-    const target = new Date();
-    target.setDate(target.getDate()+14);
-    const tick = ()=>{
-      const now = new Date();
-      const diff = target-now;
-      if(diff<=0){
-        const todayText = 'сегодня';
-        countdownEl.textContent = window.formatRuTypography ? window.formatRuTypography(todayText) : todayText;
-        return;
-      }
-      const days = Math.floor(diff/86400000);
-      const hours = Math.floor((diff%86400000)/3600000);
-      const countdownText = `${days} д ${hours} ч`;
-      countdownEl.textContent = window.formatRuTypography ? window.formatRuTypography(countdownText) : countdownText;
-    };
-    tick();
-    setInterval(tick,60000);
-  }
-
   // Cases filtering
   const filterButtons = document.querySelectorAll('.case-filters button');
   const caseItems = document.querySelectorAll('.case-item');
@@ -583,7 +551,7 @@
       }catch(e){}
       // если хотим сразу перейти на страницу
       if(btn.tagName.toLowerCase()==='a' || btn.getAttribute('href')) return;
-      window.location.href = 'portfolio.html';
+      window.location.href = 'pages/portfolio.html';
     });
   });
 

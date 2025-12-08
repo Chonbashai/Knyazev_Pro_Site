@@ -13,7 +13,7 @@ paths:
       responses:
         "200":
           description: Главная страница студии
-  /portfolio.html:
+  /pages/portfolio.html:
     get:
       operationId: getPortfolio
       summary: Получить портфолио работ (50+ кейсов)
@@ -76,18 +76,39 @@ paths:
       responses:
         "200":
           description: Услуга видео для соцсетей
-  /price.html:
+  /pages/price.html:
     get:
       operationId: getPricing
       summary: Получить информацию о ценах на услуги
       responses:
         "200":
           description: Страница с ценами
-  /contact.html:
+  /pages/contact.html:
     get:
       operationId: getContact
       summary: Получить контактную информацию
       responses:
         "200":
           description: Страница контактов
+  /pages/cases.html:
+    get:
+      operationId: getCases
+      summary: Получить кейсы и примеры работ
+      responses:
+        "200":
+          description: Страница кейсов
+  /pages/faq.html:
+    get:
+      operationId: getFAQ
+      summary: Получить ответы на часто задаваемые вопросы
+      responses:
+        "200":
+          description: Страница FAQ
+  /pages/founder.html:
+    get:
+      operationId: getFounder
+      summary: Получить информацию об основателе студии
+      responses:
+        "200":
+          description: Страница об основателе
 

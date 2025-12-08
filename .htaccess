@@ -6,6 +6,22 @@ DirectoryIndex index.html index.htm
     RewriteEngine On
     RewriteBase /
     
+    # Редиректы 301 для старых URL на новые пути (SEO - сохранение позиций в поиске)
+    # Основные страницы: корень → pages/
+    RewriteRule ^portfolio\.html$ /pages/portfolio.html [R=301,L]
+    RewriteRule ^price\.html$ /pages/price.html [R=301,L]
+    RewriteRule ^cases\.html$ /pages/cases.html [R=301,L]
+    RewriteRule ^faq\.html$ /pages/faq.html [R=301,L]
+    RewriteRule ^founder\.html$ /pages/founder.html [R=301,L]
+    RewriteRule ^contact\.html$ /pages/contact.html [R=301,L]
+    
+    # Юридические страницы: корень → legal/
+    RewriteRule ^terms\.html$ /legal/terms.html [R=301,L]
+    RewriteRule ^privacy\.html$ /legal/privacy.html [R=301,L]
+    RewriteRule ^consent\.html$ /legal/consent.html [R=301,L]
+    RewriteRule ^cookies\.html$ /legal/cookies.html [R=301,L]
+    RewriteRule ^legal\.html$ /legal/legal.html [R=301,L]
+    
     # Проверяем, что запрашивается не существующий файл или директория
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
